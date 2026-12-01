@@ -32,7 +32,8 @@ jobs:
         pip install PyYAML
         pip install ruamel.yaml
         pip install pathlib
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        pip install sarif-om jschema-to-python
+        # if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
     
     - name: Run fuzz testing
       shell: bash
