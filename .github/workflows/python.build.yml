@@ -1,10 +1,11 @@
-name: Build KubeTaint  
+name: SQA Fuzz Testing 
 
 on:
   push:
-    branches: [ slikube-enhancement, master ]
+    branches: [ main ]
   pull_request:
-     branches: [ master ]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -31,7 +32,23 @@ jobs:
         pip install PyYAML
         pip install ruamel.yaml
         pip install pathlib
-        # if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Run integration and taint-related tests 
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+    
+    - name: Run fuzz testing
+      shell: bash
       run: |
-        python TEST_PARSING.py  
+        python fuzz.py 2>&1 | tee fuzz_results.txt
+        exit ${PIPESTATUS[0]}
+
+
+
+    - name: Upload fuzzing and forensic logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: sqa-test-results
+        path: |
+          fuzz_results.txt
+          forensic_log.txt
+        if-no-files-found: warn
+
