@@ -10,8 +10,20 @@ import os
 import pandas as pd 
 import numpy as np
 import json
+
+#forensic modification
+import logging
+
 from sarif_om import *
 from jschema_to_python.to_json import to_json
+
+#forensic modification
+#sets up logging to record function activity
+logging.basicConfig(
+    filename="forensic_log.txt",
+    level=logging.INFO,
+    format="%(asctime)s | %(message)s"
+)
 
 '''Global SarifLog Object definition and Rule definition for SLI-KUBE. Rule IDs are ordered by the sequence as it appears in the TOSEM paper'''
 
@@ -61,6 +73,10 @@ helm_chart = []
 k8s_yaml =[]
 
 def getYAMLFiles(path_to_dir):
+
+    #forensic modification
+    logging.info("getYAMLFiles called | path type: %s", type(path_to_dir).__name__)
+
     valid_  = [] 
     for root_, dirs, files_ in os.walk( path_to_dir ):
        for file_ in files_:
@@ -68,9 +84,16 @@ def getYAMLFiles(path_to_dir):
            if(os.path.exists(full_p_file)):
              if (full_p_file.endswith( constants.YML_EXTENSION  )  or full_p_file.endswith( constants.YAML_EXTENSION  )  ):
                valid_.append(full_p_file)
+    
+    #forensic modification
+    logging.info("getYAMLFiles completed | files found: %s", len(valid_))
+    
     return valid_ 
 
 def isValidUserName(uName): 
+    #forensic modification
+    logging.info("isValidUserName called | input type: %s", type(uName).__name__)
+
     valid = True
     if (isinstance( uName , str)  ): 
         if( any(z_ in uName for z_ in constants.FORBIDDEN_USER_NAMES )   ): 
@@ -79,9 +102,17 @@ def isValidUserName(uName):
             valid = True    
     else: 
         valid = False   
+
+    #forensic modification
+    logging.info("isValidUserName completed | result: %s", valid)
+
     return valid
 
 def isValidPasswordName(pName): 
+
+    #forensic modification
+    logging.info("isValidPasswordName called | input type: %s", type(pName).__name__)
+
     valid = True
     if (isinstance( pName , str)  ): 
         if( any(z_ in pName for z_ in constants.FORBIDDEN_PASS_NAMES) )  : 
@@ -89,10 +120,18 @@ def isValidPasswordName(pName):
         else: 
             valid = True    
     else: 
-        valid = False               
+        valid = False   
+        
+    #forensic modification
+    logging.info("isValidPasswordName completed | result: %s", valid)
+            
     return valid
 
 def isValidKey(keyName): 
+
+    #forensic modification
+    logging.info("isValidKey called | input type: %s", type(keyName).__name__)
+
     valid = False 
     if ( isinstance( keyName, str )  ):
         if( any(z_ in keyName for z_ in constants.LEGIT_KEY_NAMES ) ) : 
@@ -100,10 +139,18 @@ def isValidKey(keyName):
         else: 
             valid = False     
     else: 
-        valid = False                      
+        valid = False 
+        
+    #forensic modification
+    logging.info("isValidKey completed | result: %s", valid)
+                     
     return valid    
 
 def checkIfValidSecret(single_config_val):
+
+    #forensic modification
+    logging.info("checkIfValidSecret called | input type: %s", type(single_config_val).__name__)
+
     flag2Ret = False 
     # print(type( single_config_val ), single_config_val  )
     if ( isinstance( single_config_val, str ) ):
@@ -116,9 +163,17 @@ def checkIfValidSecret(single_config_val):
                 flag2Ret = True 
     else: 
         flag2Ret = False 
+            
+    #forensic modification
+    logging.info("checkIfValidSecret completed | result: %s", flag2Ret)
+
     return flag2Ret
 
 def scanUserName(k_ , val_lis ):
+
+    #forensic modification
+    logging.info("scanUserName called | key type: %s | values type: %s", type(k_).__name__, type(val_lis).__name__)
+
     hard_coded_unames = []
     if isinstance(k_, str):
         k_ = k_.lower()    
@@ -129,9 +184,17 @@ def scanUserName(k_ , val_lis ):
             if (checkIfValidSecret( val_ ) ): 
                 # print(val_) 
                 hard_coded_unames.append( val_ )
+
+    #forensic modification
+    logging.info("scanUserName completed | values found: %s", len(hard_coded_unames))
+
     return hard_coded_unames
 
 def scanPasswords(k_ , val_lis ):
+
+    #forensic modification
+    logging.info("scanPasswords called | key type: %s | values type: %s", type(k_).__name__, type(val_lis).__name__)
+
     hard_coded_pwds = []
     if isinstance(k_, str):
         k_ = k_.lower()    
@@ -139,17 +202,33 @@ def scanPasswords(k_ , val_lis ):
         for val_ in val_lis:
             if (checkIfValidSecret( val_ ) ): 
                 hard_coded_pwds.append( val_ )
+
+    #forensic modification
+    logging.info("scanPasswords completed | values found: %s", len(hard_coded_pwds))
+
     return hard_coded_pwds
 
 
 def checkIfValidKeyValue(single_config_val):
+
+    #forensic modification
+    logging.info("checkIfValidKeyValue called | input type: %s", type(single_config_val).__name__)
+
     flag2Ret = False 
     if ( isinstance( single_config_val, str ) ):
         if ( any(x_ in single_config_val for x_ in constants.VALID_KEY_STRING ) ):
             flag2Ret = True 
+
+    #forensic modification
+    logging.info("checkIfValidKeyValue completed | result: %s", flag2Ret)
+
     return flag2Ret
 
 def scanKeys(k_, val_lis):
+
+        #forensic modification
+    logging.info("scanKeys called | key type: %s | values type: %s", type(k_).__name__, type(val_lis).__name__)
+
     hard_coded_keys = []
     if isinstance(k_, str):
         k_ = k_.lower()    
@@ -157,6 +236,10 @@ def scanKeys(k_, val_lis):
         for val_ in val_lis:
             if (checkIfValidKeyValue( val_ ) ): 
                 hard_coded_keys.append( val_ )
+    
+    #forensic modification
+    logging.info("scanKeys completed | values found: %s", len(hard_coded_keys))
+
     return hard_coded_keys    
 
 
@@ -229,6 +312,10 @@ def scanForOverPrivileges(script_path):
     return privi_dict_return 
 
 def getItemFromSecret( dict_sec, pos ): 
+
+        #forensic modification
+    logging.info("getItemFromSecret called | dictionary type: %s | position: %s", type(dict_sec).__name__, pos)
+
     dic2ret = {}
     cnt     = 0 
     for key_name , key_tup in dict_sec.items():
@@ -236,6 +323,10 @@ def getItemFromSecret( dict_sec, pos ):
         for data_ in secret_data_list: 
             dic2ret[cnt] = (key_name, data_)
             cnt          += 1
+
+    #forensic modification
+    logging.info("getItemFromSecret completed | entries found: %s", len(dic2ret))
+
     return dic2ret
 
 

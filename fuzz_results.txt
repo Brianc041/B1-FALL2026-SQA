@@ -1,0 +1,1158 @@
+
+=== Function 1: isValidUserName() ===
+
+Manual tests:
+Input: 'student' | Result: True
+Input: 'admin' | Result: True
+Input: '' | Result: True
+Input: 1234567 | Result: False
+Input: None | Result: False
+Input: ['admin'] | Result: False
+Input: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA | Result: True
+Input: 'us\nername' | Result: True
+Input: 'domain' | Result: False
+Input: 'user_email' | Result: False
+Test 1: Input: ['h0rjh0MPcgqQNYXDFt91lEtp2hAzysdGi$fuS!zneU2*89AG7lzVXWfTLrGt$Wpx2d65Ce#OYpJ!Tk | Result: False
+Test 2: Input: 'EPz jJ19klWQBQHrN%Wi!12yulaZZ*2KhS7KoAl^$$QIhz*5rrOfZ5*LiU^lLR&$1WYCVA@Gre' | Result: True
+Test 3: Input: 'NPaYeecxKtIMZ!OrHCgUzD9dUTeZ4hnMjnG!f58gUMbg1qCI9#laB$3uXZ3UInpe0ewdH$LeK8e' | Result: True
+Test 4: Input: '9C%OPcfUOwsVwsjTG$%aSNhMJjyeruFMv*5LVN%h!s@0luoyW8Jr#dT6dxj*lFYNh^XkcANEcz%*czW | Result: False
+Test 5: Input: '*5!b0x%495s3h98p5Gv4_email' | Result: False
+Test 6: Input: 12345 | Result: False
+Test 7: Input: ['Z0VzeVxw8ZvvCCujD%W#RvMauEPUHFpH@4mgKSx61VpobrH8fDSnXJrUa12hEm&Kdr8G4V Q^@RZJ6 | Result: False
+Test 8: Input: 12345 | Result: False
+Test 9: Input: ['ItIBV4Z7$*L#QVfE9msxGx!t^D7H'] | Result: False
+Test 10: Input: 'd^pe^ccr7SqHi^HsAR&Z3lwP$O#A%oQ6rXvW54OcLUeTaDIEz@GkmLUR$2H6Qwr%tG1OVdomain' | Result: False
+Test 11: Input: 'JxIdomain' | Result: False
+Test 12: Input: 'y!Xta^gZI1XTI4gpXvPHLE0xXtriniM2n_email' | Result: False
+Test 13: Input: 12345 | Result: False
+Test 14: Input: '^ Vtc1HU$mPTIgyxV8xXu^5NGww&CK UMDnz1S1oM$FXi*RqlNNg #Gi7JYKt7*rNB$K!9t4D%K' | Result: True
+Test 15: Input: 'Z7PU9FIx2A%9*qB8DwH#B 4Uk&i&xh7h#bk9_email' | Result: False
+Test 16: Input: 'H&yXU889Adomain' | Result: False
+Test 17: Input: ['Z19ceS$ 1EgS9FX#d4uAkLO4mf9Rr#kGssa5@WlFyPTEr8oBIqOO u*UtOW0dRJ#u4RzTSWZU7S#Tv | Result: False
+Test 18: Input: 'gu1mjM&L#6s6I51y' | Result: True
+Test 19: Input: None | Result: False
+Test 20: Input: 12345 | Result: False
+Test 21: Input: None | Result: False
+Test 22: Input: 'EhYF@wkiSPYBQuJE4iU!N9E@D6CZwws^WHggE0Aje^NVD!%E$dudomain' | Result: False
+Test 23: Input: None | Result: False
+Test 24: Input: 'RDpKyhWQLvp*do^22uiJEjLqNVzC0EGfwECTuC&m^GWzFhECf90p3fSLn3y&Tk' | Result: True
+Test 25: Input: None | Result: False
+Test 26: Input: ['S4PyfGcAuT*gQBP^0c#OnQJ^F57*fTcY LRz$B2WdSxxNBr8&QkfV$wU'] | Result: False
+Test 27: Input: 'jYgNTxjX^ #gVKbv^y2n lv3KM0LU!RQkmXS#ZdzZ&R13qq&3#_email' | Result: False
+Test 28: Input: 'WOF23JDloQ9dIA%YKiflFK7g#5!%DCABfpwhYxkc$H71HR#' | Result: True
+Test 29: Input: 'pk%RE3qiqTSe7JMSOZuazOnVLz^M3Kb!' | Result: True
+Test 30: Input: ['BA1zerUhP1jzyT6W*HmjY%co4!wwC5HcTu9dUt4FCF^ynXA4sfEE muhxuFYlFFZ#RET4eVCK1lc8W | Result: False
+Test 31: Input: 'z^ckFAFfjAwt&bnK#i3XpRX ojfmY 5& VYNuvlYXmzp*4_email' | Result: False
+Test 32: Input: 'bNA5NRgv ZL26f*TFWy!3Tm&E#diklwYy%@8rTNivLJl%kUZQ7O6cdTOU2DTJSudomain' | Result: False
+Test 33: Input: 12345 | Result: False
+Test 34: Input: '6SRjgA NzkQCccY5Kk@j%wBR7QKKINHbxhDdomain' | Result: False
+Test 35: Input: None | Result: False
+Test 36: Input: 'U1uue2Uq08c$D7%c73n19ucvQ$xGTL@jJt5xZUZaxuVnRTCExCg*H%aBFsxPOdomain' | Result: False
+Test 37: Input: 'zqVHlW$@2XT%Ap^HG AX#1462WQ3LLz$h6#oMl8FWYI@FdjDONVvbsapfEXMe@ HumjTZ&A@F$Af&!j | Result: False
+Test 38: Input: ['*71*GZEAqGln!2cUR%@reQFV9rdFM13j q$OP26q!*LDtNQ0mWNdyTBLXCvnMrp8kGeDDLBsxfFAM6 | Result: False
+Test 39: Input: ['11#XXCqwuHUvz!H'] | Result: False
+Test 40: Input: '2wowd90bNPZunqOrN%x2IZ0G0zjMn@ ^L7f6dajSekpGeT%#UbLDbZMuJXE%_email' | Result: False
+Test 41: Input: '$LrSrz4f&GrXv' | Result: True
+Test 42: Input: ' UcCAHTXf8Tx**@$q@XOt$WtMUm8bok66$vOO8WMB04Wf0ygqfQRQ&xT3FqNAnPA2urftA3kBzg%F2h | Result: True
+Test 43: Input: 'gNQdomain' | Result: False
+Test 44: Input: 12345 | Result: False
+Test 45: Input: ['QMWN^GYFuX64DJSrUY4f ICJ$'] | Result: False
+Test 46: Input: 'M4z@MTg2UzTd*WC1&EasKKPOFB2PJybhD&i%kwGoIHFXwv5i8UWl*_email' | Result: False
+Test 47: Input: ['mlN&qCnTEcRoQBYo15eh9nxGs9LTQRPy8R5YvRgjivmXKDjBnTXT NIjwGdzaj5&JJ'] | Result: False
+Test 48: Input: 'D7Ifc2utMlG02Nii36A6cZM h61v Fy5F 3q5PyYSljooeytMwXus8*Wg&3$ 9_email' | Result: False
+Test 49: Input: '9rY62WIOtDGS!gKt%A^xa20ZGVzeLpEpt6xPOIyWdh3Gi8Fa&oWjUl%tUrA#lCvXqUXaHjqWaX6 Djf | Result: False
+Test 50: Input: ['LaUFZSkD'] | Result: False
+Test 51: Input: '9gh1PB&wjtfNQR3X8UvKK1ud@^JiJQL* %j9OzW2^2besce4JSJDXfMRdomain' | Result: False
+Test 52: Input: ['wKo5MBT7We'] | Result: False
+Test 53: Input: None | Result: False
+Test 54: Input: 'w6OiVdpKdC!92wgGAu30rA* 30M4k%bMTXax1A0vo*D&*ktdq8D@G1PJTBQeVju8$B7xGq%j2hhFwiz | Result: False
+Test 55: Input: 'KWs cCG1rG5ja6*j6ASTPs5be#Fj#6xdGlO6CcWmpnt!cRruDN' | Result: True
+Test 56: Input: 12345 | Result: False
+Test 57: Input: 'I#JBmwp@3e L2 *hUs5$d p84z78mQ5X#cX^ONn !IvIgqpLa$ojY$7wbP$289&A%Chvjl^4&Um&X$3 | Result: False
+Test 58: Input: '*l!gYT!FsreshaB0&!JAMhI9UWlf8uw^fmAZM@gQRIc%_email' | Result: False
+Test 59: Input: 12345 | Result: False
+Test 60: Input: None | Result: False
+Test 61: Input: None | Result: False
+Test 62: Input: '@b6vtIXg9j*F6tDTnp60196KlwJj8!cn77_email' | Result: False
+Test 63: Input: None | Result: False
+Test 64: Input: 'C$WrIF&HNy7s6gbd83pppoUK9&WHjm4pR%YYt@8GpvKSPa &7NQuWIxtxtU^UnKr' | Result: True
+Test 65: Input: None | Result: False
+Test 66: Input: 12345 | Result: False
+Test 67: Input: 12345 | Result: False
+Test 68: Input: '*VyLXgUryWB7N dTl889fIr&dpTC_email' | Result: False
+Test 69: Input: 12345 | Result: False
+Test 70: Input: 'agQRvKoV^zdpGNSHUYi1py6&uLXdljYZhRn%BG3YhD$7P2FU^jJLd%7IK$mPZjBQ!JB*$2domain' | Result: False
+Test 71: Input: '&&GjDX1vX9Y%SoSuyV*U&JXwizIOVD17u85LbkVo1lur7Xu1c5' | Result: True
+Test 72: Input: 12345 | Result: False
+Test 73: Input: None | Result: False
+Test 74: Input: '5fWbYcfmrf6#CGCwBiaZe0d8zJuWRt$B6clp148uTv!&9U^a!kcOBMgo0Zp#8knRriVOd1 MTfVroP^ | Result: False
+Test 75: Input: 'enIxUXkO5&lw3YTtzWxIF3IhTft6@n0SZ@8S5P2pcs@MUkB@P8jJgzaq&*W1jlOO9kZ%c2qsqVK4B$! | Result: True
+Test 76: Input: 'xXL67sMmUzU7KA#Kz9IIQJjlfTpnzYiq5ZIHol7bdOlScOdsm&QObZUugF 9m6Q46mUsZyGPqBho9JD | Result: True
+Test 77: Input: ['L1gU#Ma%WED!XE%I2y5#7OEs2#fQMsa0aLKAo5DhEPsMOR CoNNmNI P2Cj9iq3^hK34RWdBT56HQg | Result: False
+Test 78: Input: 'zU*gdomain' | Result: False
+Test 79: Input: None | Result: False
+Test 80: Input: 'XGWaoPxRsMqHRzJ_email' | Result: False
+Test 81: Input: None | Result: False
+Test 82: Input: 'uSkl5xSO8flqwusTtF9zP&DnbZV%Xflhe!MbC2fslU!vruSj7cV9xH*MtF&XmQSTOLTvyM5Fzsva58d | Result: False
+Test 83: Input: 'Ha$^HaEuqaADNCl0BAsDr2#5Wu05D8muTRtS_email' | Result: False
+Test 84: Input: 'bdLnhtYZqkJyw4 G4x7^d3fHn766i2r2F0cG2L*HWdomain' | Result: False
+Test 85: Input: ['lZ0NiIvzdV*qEb4PCr&PXWl2rJWy&1ezkMhIwNTy@'] | Result: False
+Test 86: Input: ['bAZrcYNMIOMwH9Q9lLF6MG3J'] | Result: False
+Test 87: Input: '!SzSwe&6nW2kuDwgUd%mchn' | Result: True
+Test 88: Input: 'TBISPdpYa$U$7HTz0@64eRL07fpKhqBnUO^NN02OVXEh4NJULQ%#N 7DS6wrMAN0zG&acubj@' | Result: True
+Test 89: Input: '*pw2%6$KOOgGls@rsvOOpfxII@X6gTc5B3$x!E' | Result: True
+Test 90: Input: ['qUQa3BvcMkJpdZBFQJpuBjfOdCgJ2jjNIUnR0rf3w$gVEywQbv R Fkd6oA18hd^$96aXhFboMoLsI | Result: False
+Test 91: Input: 'qB*hw9LnJG$brLxBlyySq*J5S!@5cNtk@UgB&RSqrk&#xMojM_email' | Result: False
+Test 92: Input: None | Result: False
+Test 93: Input: ['v06T0knjb RQRQqbf3j8HUnBHlqD&$^pVoom^FRW9@E3R6ZB%OMT'] | Result: False
+Test 94: Input: 'chG!!rM*cB2&nF!2ulu$W#GTgJmP@MBwbG@@!gxUYl0gYTgYZ*RlNdmx99lk2dvZ&um@&a2aJJ5RJpU | Result: False
+Test 95: Input: None | Result: False
+Test 96: Input: '@G5$dKOWNbOx$4ek7yALlRni3v8Ytg!A6vLmAcogJ4#kyI!wx2g*K ocB9iwd89x@h20' | Result: True
+Test 97: Input: ['1ToouL2Vtli&NhMNt%5Omw@Mdc#dBgBY@SWFzxo15f$2Og4XgwT2H^k@szn$x9xIeiH8uyOKC'] | Result: False
+Test 98: Input: None | Result: False
+Test 99: Input: '3MqVf%OIQGN6m^eh52AJUg6!#TakkLBPnWwO#v%E*yga CjuAMdX6z99qXBwBBMVHnB$7k V_email' | Result: False
+Test 100: Input: 'f' | Result: True
+
+=== Function 2: isValidPasswordName() ===
+
+Manual tests:
+Input: 'password' | Result: True
+Input: 'adminPassword' | Result: True
+Input: '' | Result: True
+Input: 1234567 | Result: False
+Input: None | Result: False
+Input: ['password'] | Result: False
+Input: 'PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP | Result: True
+Input: 'pass\nword' | Result: True
+Input: 'password_hash' | Result: False
+Input: 'secret_file' | Result: False
+Test 1: Input: 12345 | Result: False
+Test 2: Input: '8qJDMA*OYiIXkZ**3Hf@gH0&fS4wdy3HKH0D&4uc$1ZOeHmd 5SufJ8tjt8bhmQ_hash' | Result: False
+Test 3: Input: 12345 | Result: False
+Test 4: Input: 12345 | Result: False
+Test 5: Input: None | Result: False
+Test 6: Input: ['nX@SzgS0jnZQIeMvL7F cd3di5VGW!kP$ckUH$dXjmdv4GmP6hJ4p5E5*Wx*Oj742QxikDXNF$ch8R | Result: False
+Test 7: Input: '!D52XoTLD%RcmJ^S3yaqiLgz2Mp2Utn4W&HmVdTuEx51d0$m3Ii@ZQxoWx3xg09ApHI@k$GBjZS_fil | Result: False
+Test 8: Input: 'xcOthHD1pul4^#PNqDL9pHGbE_hash' | Result: False
+Test 9: Input: 'xP@QkOa*cH2cLI46GrNaZ^jvTgIvX81' | Result: True
+Test 10: Input: 'GjXn9SXaSBXLv1XROoWSx%K#zdBHcAUYN2jxMU019X12w@JEdAGJ6HL6@G_file' | Result: False
+Test 11: Input: 12345 | Result: False
+Test 12: Input: None | Result: False
+Test 13: Input: 'IWrit e0PO9SHXiKO8lew!_hash' | Result: False
+Test 14: Input: None | Result: False
+Test 15: Input: 12345 | Result: False
+Test 16: Input: 12345 | Result: False
+Test 17: Input: 'IHuJJM5Mb2 !iF8FcmU3!lEwB2OINMHNldsPAW2uePjA5P2SBE DerqwgW9imMcUDKDbHbwOwgIXoJ5 | Result: False
+Test 18: Input: ['OLEyf6Jv'] | Result: False
+Test 19: Input: 'wDrKVM!SKnJU6%tT58#%ZeoGr027D9#T8sulWqqkb4wI D#otc4tNTcZ3d@wve^@V!C77_hash' | Result: False
+Test 20: Input: ['OJiVP3LJgQ2w70'] | Result: False
+Test 21: Input: 'qEkm&FsPIA^wEW&!%zY6b&R7V%X4rNv&z5i98B#B*sg6qo@$S!2Cc96%HD7Y!66XJyQ50GbdTS4jCSw | Result: False
+Test 22: Input: 'Dm!^!p^$TS' | Result: True
+Test 23: Input: 12345 | Result: False
+Test 24: Input: None | Result: False
+Test 25: Input: 12345 | Result: False
+Test 26: Input: 'Df2W@bWWBP^7kf6UG^Qa&U^_file' | Result: False
+Test 27: Input: [' #4j94u40MQgsr2CboBCT^kv40$#QzgAoFBtQgEAnSgK*WTY%LTfHf4v*WvrEON$KKDGZ5zP2b0G37 | Result: False
+Test 28: Input: ['EbCaUGCU0Zv5R'] | Result: False
+Test 29: Input: '&V5gjn5XnbIkr78Mg2kDi#0FIbFru6Bxh8EDJPZ cCKZ%#9qebONtU@iSTFElZHFKPW$8YH!ZBD%UzH | Result: False
+Test 30: Input: 'I4%JqN zsWm9J5xiqNI 322N@8!Qhd^4&1*3R8hNKliozZY2J9kz6io&2a7HumsYDSr1L3jE$@^KW' | Result: True
+Test 31: Input: 'ka5%gw*le1UT#eSYUKuCWNv0#atL$XFoM3UX@3CovcxZ0i ugNL1lb4Q_hash' | Result: False
+Test 32: Input: ['vEJZ7sKi1%FOayq0PY%V7qvV5OjA0hKn3GkEDgEjpfWCN39PT W^ZDlJIG&KLXGclN$i8hAuLivAub | Result: False
+Test 33: Input: ['2VkZgSSB@ydVFtglbS2vTTg^M1^L1JbUL&to67PgLwPI%ymbLBg*Mum2k^'] | Result: False
+Test 34: Input: 'e&mYvhk@s%@drQqKJ^twN' | Result: True
+Test 35: Input: ['cS#bNPh2UiOF8J3kMlr^&Nc5&SUle$trW 7p7tlLegX6Z !oJ4!^T*YtVwo&x'] | Result: False
+Test 36: Input: 'TaH#VD@X2M3Ufc7VV_file' | Result: False
+Test 37: Input: 12345 | Result: False
+Test 38: Input: 'rNG%T%d%E tWHz1!ptDFanfOb0*EfrlwSgI5QSxrhqydx4%3R2SPgecw8ej$FvSeWNuBg1qQUaB4!R_ | Result: False
+Test 39: Input: '%3GxnhQe4nOTsDZFr4ewE&1w!3kvyAaPWeK78Dno#3yVX*QxP&RDlG4cpapqSq0^x0on zfciunP2dc | Result: False
+Test 40: Input: 'rnmsh7jU!yoGAAmL4SEYi!jnLXwET$2P8ukrStiKPIZ34RlB!1AKmYLI^HPT4Uo@GqpEAl_file' | Result: False
+Test 41: Input: ['NjfFyPHSEHD5wBmqTzf7KT3$gfconxv5'] | Result: False
+Test 42: Input: 'nQj8YMs2uy ^61aU ^9qZoqPNH5yg8E%DF8' | Result: True
+Test 43: Input: 'j!v0JUzqE12XvPOcj* O4#OBB^eBHx&TvmVm6Qbo#BouLGA' | Result: True
+Test 44: Input: 'x#B jD0B#o9v6VlOwoYGo_hash' | Result: False
+Test 45: Input: 'eC5L#!GO0u!GXYvR5mr@0G#nOB^r9tSu$XZpJ N fh2xGrJGfX1B08Cai_hash' | Result: False
+Test 46: Input: 'VGGfUYFHtl7Rmi0lVatFmY@LFdTLVUhXFQdAor#ob' | Result: True
+Test 47: Input: 'x_hash' | Result: False
+Test 48: Input: 12345 | Result: False
+Test 49: Input: None | Result: False
+Test 50: Input: 'wFa9enTkogQ7%qfZwZrmruFTt3f*ClFJ0164bB81$QkZsGGARfjHknaJZI$%&AITPD' | Result: True
+Test 51: Input: 'BOnEs#ZKIWXU$0r' | Result: True
+Test 52: Input: ['SWXTsGWsQ^7a2T$CP@KnE6rv&UBvD!ZgT3yk1%Cv 5aeXL'] | Result: False
+Test 53: Input: 12345 | Result: False
+Test 54: Input: ' 2%HxEA@ 5%VAezxhGXZ@jQ9tX5ARUHDn ^5bzd5xFRCRfE%% 8#0unkKO8Jj4vVM!_hash' | Result: False
+Test 55: Input: '^IMrm^Xh c$xBtZV^VV$SI4xpO$ey#0ZU3&FqsuhyQn%OjwA0wPnBE24%_hash' | Result: False
+Test 56: Input: 'VPha8w5vpWku186cwJWt8OSpu&e5kY8%p0$38Zv5#lbBDHyBfZu$XMgw49d%vUOFI@_hash' | Result: False
+Test 57: Input: '5nUz8h38A*WldzH^iKyEkZriCvQ_hash' | Result: False
+Test 58: Input: '03 VgG6BSFaiiT#pP IXgQB XvixY9MCXB63Le7M6U1oUi9XaFwcOUgs1giv&m*Urd^#uLjIw# RKWV | Result: False
+Test 59: Input: ['QpzjSfsB#CfsEXMf0'] | Result: False
+Test 60: Input: ['TYOTKl6w3A&rtLWCxg#3k4tg*p^3iL!P5gyOuthdw1m5W4N!CQsWYUkOs$TA3WDGFzHu^KZ$qTgv28 | Result: False
+Test 61: Input: '%jJWWLian7aELy U$ ^WdFl%2#mAjzdJm&xW788uIsaSB$$&K@%@8eaGvhyZCaEoL_hash' | Result: False
+Test 62: Input: 'iIlUqCvEm5hF7lzEz9oncC0@loIVsDN4Yx2!J$7BhhblJ2qWy*0E_file' | Result: False
+Test 63: Input: ['I2rkKr29 r6oY5XJm PTqjc $ERgdCvSqxIK'] | Result: False
+Test 64: Input: 'vttyDw' | Result: True
+Test 65: Input: None | Result: False
+Test 66: Input: 12345 | Result: False
+Test 67: Input: 'yZ oZdnNr!8#*@FY#eD%JbQXjdO4X0CW9&l1B3CtnlpX!4GYLvpYNmdqck!$t4Tr6LayQAfYMZCRxe5 | Result: False
+Test 68: Input: 'ZtsbU9%PZW^sSQoFxoS8CFZEkIJG_hash' | Result: False
+Test 69: Input: 'O%muw!6WnkEGTCZj1ahBha6%_hash' | Result: False
+Test 70: Input: '2t%Q4a4M68gj1@5vIrMsMbdMh!DapqB_file' | Result: False
+Test 71: Input: 'u$WWY#I p^ufxz$gdkExmE@WSu!tJAs#449*3kkF4*5iEZkwj2zJI*QTj^$BNMIMqfYL35pgzo8zHjh | Result: False
+Test 72: Input: 'G7N%Dop1iXk0XEdhPHQlkkra7D2HjL^HZFTah' | Result: True
+Test 73: Input: ['c1Ja7W!N6$JYEl*L*ipRpn0N75HwT6l5TnhfQ8buMeQ1vNTct*OO4dw%azuCn1Z*XgC0h5kPBP8ukG | Result: False
+Test 74: Input: None | Result: False
+Test 75: Input: 12345 | Result: False
+Test 76: Input: None | Result: False
+Test 77: Input: ['bkA5'] | Result: False
+Test 78: Input: None | Result: False
+Test 79: Input: 'mamORc* IRMl0$ncbKk9' | Result: True
+Test 80: Input: None | Result: False
+Test 81: Input: 'QtwhBoz@6F@&rDQ!^LCi5EnrpAkwaWYpOwqeuppNY^5VOTWE5odJdt' | Result: True
+Test 82: Input: 'GQPqbb3OaGj&cLL_file' | Result: False
+Test 83: Input: ['bH6Dvwyf2Jdv*JT#7%hp6j 9ZqgZ55MaWd!ddvsW4AX$PiwkP8@TVLrHIt2Ig2Yz7rT8XfJpVHBIy5 | Result: False
+Test 84: Input: ['U8hj$BGSoCeEW^OhGhhbGsHLyiNzpCExFAdB$nnmtRKhdrhi@OqLt!XCBp'] | Result: False
+Test 85: Input: ['JmoTYuan#S08WmWlxG&VEb*!m1azHa9Hdb'] | Result: False
+Test 86: Input: ['7Llkgv0G0 sIzazY@28#QiWZb*8UkJr0*z0n^'] | Result: False
+Test 87: Input: '&!W@F&LsW@BD _file' | Result: False
+Test 88: Input: 'cKyREG&4u&JWHk&SVvu4bcuQ' | Result: True
+Test 89: Input: 'vEUaryu8V2lgt nPfpHz5TE&gsvwOWwPWojNvgOSMA!FjFw%YHEDDbN^D1RvrK_hash' | Result: False
+Test 90: Input: 'MOu1BCa5!Gdd6UxguIxe0V0dok0JpV8vw aIWiaQigoH7FdiC*67M6W9RETn6Um0MHuV&JVBXhDEbGO | Result: True
+Test 91: Input: 'vT@Sd#&HZt*z8JyYBeUyZyY3t2vB$TAHUO$3Ljx^yRCd8lgh%H1*50q@m@1DeRi8f2R7$wXA O_hash | Result: False
+Test 92: Input: None | Result: False
+Test 93: Input: ['yRNjeEAff3viqQxp%$rXe9&fO8%JCeXhH$scysx2jM0$V!qf^#X2c*^QRfN^tccK'] | Result: False
+Test 94: Input: 'Ev8&bd25L9W0Nd2XEEjF@*AnEeqPq1@4O bZ5fimdyUr_file' | Result: False
+Test 95: Input: 12345 | Result: False
+Test 96: Input: None | Result: False
+Test 97: Input: ['ULUc2%#1x6s1pbZS93$15N^'] | Result: False
+Test 98: Input: '8%GOOKlB0$jb4^grMxCRzU35RiOwsmGFH&I7_hash' | Result: False
+Test 99: Input: 'e%tRwem2t9jSkRdicW9PcYeYssW8zZQyfFKqxA6DT!kx3xCUH*Sl' | Result: True
+Test 100: Input: '%#bR5K3KPyp6cZB ff%pJOMD08LdHLFt7urr2_file' | Result: False
+
+=== Function 3: isValidKey() ===
+
+Manual tests:
+Input: 'secret_key' | Result: True
+Input: 'tls.crt' | Result: True
+Input: 'username' | Result: False
+Input: '' | Result: False
+Input: 1234567 | Result: False
+Input: None | Result: False
+Input: ['key'] | Result: False
+Input: 'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK | Result: False
+Input: 'private_key' | Result: True
+Input: 'SECRET_KEY' | Result: False
+Test 1: Input: ['G1ir0!zyJ#UQFDO6iM3CPjsuwfD*O'] | Result: False
+Test 2: Input: None | Result: False
+Test 3: Input: None | Result: False
+Test 4: Input: ['BzIgh!1u&xViGwiXY2I5IDquK@3e2swBFC#tZy6vDOloS^RxQbZ4gY#2NUKzolM9q4#xp0%cb%hCIl | Result: False
+Test 5: Input: 'c15AC6!9fJX0b0M$gPB793E0vGh&OAE_key' | Result: True
+Test 6: Input: 'NI#LrbJBAMhp*CqANTx5*gm9IrkRHZOq2rwxkwOCaX14MwUwYK8 ' | Result: False
+Test 7: Input: 'EfjaKio9i!JSL_key' | Result: True
+Test 8: Input: '!Dai Z!tw@OluW4^AQHox1 $lYHwmH aXogGgSQeT!ybnu#EZA2%NToQhpmOiLTBO8Q&0R#oaqp$RkH | Result: False
+Test 9: Input: '7^^7Y7NI4WNEybzHVZpN %Bm1aFLawgAs$RctHdXrS&69$ SIH!15cc@k09jD8dTegM*nRb78wY#P.c | Result: True
+Test 10: Input: 12345 | Result: False
+Test 11: Input: ' ETWuy&N0tKops$KSHHwOU@whz' | Result: False
+Test 12: Input: 'DxTh#vHnb5GOEC7rAxWv_key' | Result: True
+Test 13: Input: '%$hEtPQllvQXL^OjV3dg4kyCGUomvn8EZkN3alhNBpHAGr$Bw%CxuV9QLyV&b!mqzJaQCfqJdvgBmkw | Result: False
+Test 14: Input: 12345 | Result: False
+Test 15: Input: None | Result: False
+Test 16: Input: 'ayyFG0oXVsc8&SNyo*AuwVcSlyE b*NIq$jR8gp Oml30CD1DQwzh!&2wMB8JG6F$muLxGm' | Result: False
+Test 17: Input: ['PDDncpRJfODbRlSW^bQ4BKn#GZqHYojecPGWFrmGT579#rZe1'] | Result: False
+Test 18: Input: 12345 | Result: False
+Test 19: Input: 'm@b^yvpt34UzG##783LqoVChxeNL09&dOrs0WUrWGcRNgn6e#LeqPPGM3wTni' | Result: False
+Test 20: Input: 'oMpIOP9h!3n5RGa1QImKK^v9rtNvF*^Iw*HleEv$FTMm32pJwLhvROkl238R_key' | Result: True
+Test 21: Input: '^*U43t%H8vkxz0FEBD2C&z5*2bYoYuAw4xNopJ8hr.crt' | Result: True
+Test 22: Input: 12345 | Result: False
+Test 23: Input: 'X6EbOa6bpEspVxGV2Oz!9k2ombQ73M^xwqovEt%pzj@F7AF00BFCoB5gm#Zi1iIQ1wn*4zshGa5C8z^ | Result: False
+Test 24: Input: None | Result: False
+Test 25: Input: 'UP%c#Bdomkc4lwOIyS6OGpSMit2$x@s5IMVVyKezT&iqGhN.crt' | Result: True
+Test 26: Input: 12345 | Result: False
+Test 27: Input: 'k9L4zq^LAhlTR71k%R8t&^v@*@Hj%arNw$R&eDk625^r3TBn7f&t@i0^kFV2aiwhSHUvi0Ge*#yt B@ | Result: True
+Test 28: Input: '0#TxVrzaYIPpEs 6IROR9Vch7Tgg&qPYQ5YcTFG9cC50E#pmSxuDcG@zWz&t3xXT2lN9U013mJgyM5& | Result: True
+Test 29: Input: None | Result: False
+Test 30: Input: 'kWeZO^ZYIX% pGMVxO!^kMWwaRYzi*RLZ0rQ1mmUJig^O^BCXjygzY!JnCq*Sy1LbR*eAl&LaBb#N9^ | Result: True
+Test 31: Input: 12345 | Result: False
+Test 32: Input: 'ng@1O_key' | Result: True
+Test 33: Input: 'wdb&ByM6WEK8KWdpGnpwYJORdB@iu#U#xmBq$ClQSs$WY#v%U#Da6A7n3raXc2jWfil4eMl0^YXuu8s | Result: True
+Test 34: Input: 'NJj Hhq7n25_key' | Result: True
+Test 35: Input: 12345 | Result: False
+Test 36: Input: None | Result: False
+Test 37: Input: None | Result: False
+Test 38: Input: None | Result: False
+Test 39: Input: ['O! !ejvBk 4V&wY^fQ4b@Dm8ntK$I#dqvFEc11GfNj*S0bB#AcVXx583Cy%ZNIs#$gVwKi55hfAk43 | Result: False
+Test 40: Input: None | Result: False
+Test 41: Input: 'V@F*Vw2#XQ' | Result: False
+Test 42: Input: ['s7G0IJ2w nPdzHG$8*G@Gk1Dbjw SCa4UmQngBkxbBv^NqIZE^l&e&ewHuq%5DavlSWEijuZ'] | Result: False
+Test 43: Input: 'A&eFDoxq9w$*3NOx_key' | Result: True
+Test 44: Input: None | Result: False
+Test 45: Input: '@^ZeBn2Yz3HpazSN3^Iw!o5n$Que!LJrAX8vovcTDA3 FBlFw%GoRuPwbdxHk7AbEwmR1Tx1cKZYJ' | Result: False
+Test 46: Input: None | Result: False
+Test 47: Input: None | Result: False
+Test 48: Input: 'VXN' | Result: False
+Test 49: Input: 12345 | Result: False
+Test 50: Input: ['V2oiBh%o10vWpQvGTq@7pba69o^Bx*QlINu 8rR!8R8^%vBOldpnE!fDb2@vs%@4o$0Wc%Hbgq9PNt | Result: False
+Test 51: Input: 'cJ6D*Ode2ttI4bt9qFaU!7E^Iq8dzQGHlUANk0ymCHyu51JM.crt' | Result: True
+Test 52: Input: 'grj$TGMW@y$*kyS08O*46C6! MKOsN%0W3Ix7A%L6pyC1hTG7@na4Jh_key' | Result: True
+Test 53: Input: 'Xv1voT^nb.crt' | Result: True
+Test 54: Input: ['o6WeGi^UaQyAvR$'] | Result: False
+Test 55: Input: 12345 | Result: False
+Test 56: Input: None | Result: False
+Test 57: Input: None | Result: False
+Test 58: Input: 12345 | Result: False
+Test 59: Input: 'DsEU2@j2uWzMw4PmZ!To46mTJrItOMkRr&5*an%$G PtOodE*QHBimz4d8tMt3$Wo@OaxStEqROsN7k | Result: True
+Test 60: Input: 'OR*5irCrR@$.crt' | Result: True
+Test 61: Input: None | Result: False
+Test 62: Input: ['Mt'] | Result: False
+Test 63: Input: 'F!ybKBFokf7WlCpztY@A!&WNTeYbOzbEFEFyt#slpPKLncBdqYlRNrLskkE9nD_key' | Result: True
+Test 64: Input: 'e9SO3990uHElb&Qf2t3L3NAmLn3xmt5J@BlH8rRA3GGYYlRd*juLI1NZ@HTK3P7Cr%_key' | Result: True
+Test 65: Input: '8icf 7i#BvbI1p31FP1j4Ck@#rCYAoj&rkThAy#!9fu6Nc*8exwJah0NeKSAFxRy.crt' | Result: True
+Test 66: Input: 'A4P!1EKVM1J k6xYZTk2nRtpdajDn4!EO o _key' | Result: True
+Test 67: Input: 'sIeH_key' | Result: True
+Test 68: Input: 'JfG@R*8^sN@5xVLV7PW53r5Et%v* dQ4s6N7p^GkhMz0DxflI$ew@E5kHc%iq!I&PC8uRllxAff4aMI | Result: True
+Test 69: Input: '*AW6zOc@xcP R6nmB hQRL7ueRsTXgRWc8VX5.crt' | Result: True
+Test 70: Input: 'vU5D%48VoGXce!k iZuxwqID%VVZvY@UzByd75B5G&39F50YU&19n9lrg!xcjKJto_key' | Result: True
+Test 71: Input: 'cazyRxh2&okW80tBLP$n2Zc&Pu GubP&e6DG!O$7ps@85VPCaqp6q' | Result: False
+Test 72: Input: 'df5M@%b90232VJPLN38$BZmUbExrIh%ZmuslEZz2u XTfli%^e21tm2.crt' | Result: True
+Test 73: Input: 'J7LKIR3zgm5Mrb#' | Result: False
+Test 74: Input: 'lyLWn 1y.crt' | Result: True
+Test 75: Input: '4E53ClSIPX*07%3NGwA@cnObVAy1awGjgK2QHNN2i53TrMEch.crt' | Result: True
+Test 76: Input: '&jsAkyDfLfvvb*xY9%Q8zgsx@mp4qt7NM95MOXvNv@1c$DUtde^PhHHzMsPN4flUO9SbpYm^9K aLt4 | Result: True
+Test 77: Input: None | Result: False
+Test 78: Input: 'a3LPyTFWtHBlp#bqIp^K%hZLWtU40bO!ru51VNR4LmJLkb22DyIn0ZEXtoC7QOgHnrdxHrxq^bfOjDd | Result: True
+Test 79: Input: 12345 | Result: False
+Test 80: Input: 12345 | Result: False
+Test 81: Input: 'Mqi#KR!rNyMsxjmE8o5pTKS' | Result: False
+Test 82: Input: 'ZM0wlt8c233X9Zfl0TfWI5F@TeS&bkzAi#T1sg5QOHI#fm2J3wHKHd' | Result: False
+Test 83: Input: [''] | Result: False
+Test 84: Input: 12345 | Result: False
+Test 85: Input: 'ie4$9rL@#0s0&TMH!rnYnTC_key' | Result: True
+Test 86: Input: 'VkCWZLTVvvb!1jZ7Eh&.crt' | Result: True
+Test 87: Input: 'GcB^Sl^Au!_key' | Result: True
+Test 88: Input: '3ZAMnn9ZVHv49K&L$bqhrXK6tZjRXVyuT uop&6nLP!iZ55gYGH' | Result: False
+Test 89: Input: 'd*rgWIjT cCcff12J& g&83ZLa#ob5PxDN7LaWxTJZ6Q&#$!WBRy!fQ59TOhuqLybj n5_key' | Result: True
+Test 90: Input: 'RJfGxDg%X8uKC16S3xICE4dXij3' | Result: False
+Test 91: Input: None | Result: False
+Test 92: Input: 'g9bkGw0hmp@z6KnOI8EN#S*7u&ivN4*3yq9#0LCpTRihAXb6K PeuO%YGs5CQO%DS59U6T10V28gL_k | Result: True
+Test 93: Input: 12345 | Result: False
+Test 94: Input: ['yS$pN5g6!25wx$i73CkP28t@87l1aVKQ#B i*BofnR66b^Ad'] | Result: False
+Test 95: Input: 'fSf0dCmSnPFDkZptbJFtlYFjC9VQyNg9Z6$' | Result: False
+Test 96: Input: 'O%e3b%Vs&oGgj%z%o$CH' | Result: False
+Test 97: Input: ['a8@lhQah1qKVjJOyipfVvsd&9wkCK*gt qorhHhkG4VmnalgI6MmSs%DOy6'] | Result: False
+Test 98: Input: ['RqE6!M!8mWwcq1&b3PZEW GXC%qC3k4zaMf7mSxl WUbx %WCkfU%fOxCGQcP2tERuMbl@cxcQZVM* | Result: False
+Test 99: Input: None | Result: False
+Test 100: Input: 'zm@CBn2UbRt' | Result: False
+
+========== Function 4: checkIfValidSecret() ==========
+
+Manual tests:
+Input: 'abc123' | Result: True
+Input: 'password123' | Result: True
+Input: '' | Result: False
+Input: 'a' | Result: False
+Input: 'ab' | Result: False
+Input: '  secretValue  ' | Result: True
+Input: 1234567 | Result: False
+Input: None | Result: False
+Input: ['secret'] | Result: False
+Input: 'SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS | Result: True
+Test 1: Input: 'ab' | Result: False
+Test 2: Input: 'ab' | Result: False
+Test 3: Input: 'unset' | Result: False
+Test 4: Input: 12345 | Result: False
+Test 5: Input: ['J8 pFTF^TkaAK0lAo&'] | Result: False
+Test 6: Input: 'unset' | Result: False
+Test 7: Input: 'undefined' | Result: False
+Test 8: Input: 'vNk@xz&48Mw%siZG0JlBrbx9P^JYi@Q8PaOFlxVQ1#ZpY6j^^KjbV*jzZZdncd2I5WHJ9FWXZ!VzqL$ | Result: True
+Test 9: Input: '' | Result: False
+Test 10: Input: 12345 | Result: False
+Test 11: Input: 12345 | Result: False
+Test 12: Input: 'kn%NMB2j8sf0lkI' | Result: True
+Test 13: Input: ['iRINtlRFZgEPDj9L^hw^l!SaX9cebz#^O2GE3SAP3yu7^r7j5Gadei'] | Result: False
+Test 14: Input: 12345 | Result: False
+Test 15: Input: 'kcZ*YGndGrGqf' | Result: True
+Test 16: Input: 12345 | Result: False
+Test 17: Input: None | Result: False
+Test 18: Input: 12345 | Result: False
+Test 19: Input: 'sqmwm0&VQP# FbY#lE UbHK6MmgdlVb5Sg%%^4qW1OQ!3Fkh*&ZMS&$K58&$@vj1G!zK$OFJF' | Result: True
+Test 20: Input: 'undefined' | Result: False
+Test 21: Input: 'unset' | Result: False
+Test 22: Input: None | Result: False
+Test 23: Input: '  abc123  ' | Result: True
+Test 24: Input: 'ab' | Result: False
+Test 25: Input: 'xr4*tc^sUuH098fjn%*uM2ZI%0*G@CoVTWlmn7MW6@zaM4e3&6sYnB *xM6s@xqv' | Result: True
+Test 26: Input: '30KYCHu#7yms$^sE6oLzeQpYNbW14VrQkGJU!05OEPKl!Xe wPjItFjAcgZQ1Brt#7UQlqOh**UJB6^ | Result: True
+Test 27: Input: ['q@bXBEi#KSVN4IBafuA4u$q'] | Result: False
+Test 28: Input: 'undefined' | Result: False
+Test 29: Input: '' | Result: False
+Test 30: Input: 12345 | Result: False
+Test 31: Input: 12345 | Result: False
+Test 32: Input: 'BnfM4TkgYCjslQHKfdY !ZA$hNWA7dEJaPi9J' | Result: True
+Test 33: Input: ['O%dSpXytdm6t9 J$R@!teIU#KlsGg f%M%2ae3%T1eiAamG5*UwE1dz^9F6jdG5QWaI#6U!OwYXqT4 | Result: False
+Test 34: Input: '  abc123  ' | Result: True
+Test 35: Input: 12345 | Result: False
+Test 36: Input: 12345 | Result: False
+Test 37: Input: '%abO%#MfBFs3@ JXi@pn8vX 9bBG18xalyaJ*wjBuGsPSUO3ppxgb3OT@7drT&NDra!iBF4R' | Result: True
+Test 38: Input: 'ab' | Result: False
+Test 39: Input: 12345 | Result: False
+Test 40: Input: 'z%XhAn@1JD!CCa*eYQ%FGCPRp2WU gW5*fv9c^P^p^cr&MtSBkf9%DadC!&D&B^' | Result: True
+Test 41: Input: None | Result: False
+Test 42: Input: '  abc123  ' | Result: True
+Test 43: Input: 'undefined' | Result: False
+Test 44: Input: ['mi5dVsMn4lDi3!p5GDUGh##cTZJLzl%fZF'] | Result: False
+Test 45: Input: '  abc123  ' | Result: True
+Test 46: Input: '' | Result: False
+Test 47: Input: 'ab' | Result: False
+Test 48: Input: 'unset' | Result: False
+Test 49: Input: 'unset' | Result: False
+Test 50: Input: 'unset' | Result: False
+Test 51: Input: '0zem@ xAdB7TZ9r8idC4t6' | Result: True
+Test 52: Input: None | Result: False
+Test 53: Input: None | Result: False
+Test 54: Input: 'undefined' | Result: False
+Test 55: Input: 'unset' | Result: False
+Test 56: Input: '' | Result: False
+Test 57: Input: None | Result: False
+Test 58: Input: '' | Result: False
+Test 59: Input: '  abc123  ' | Result: True
+Test 60: Input: '  abc123  ' | Result: True
+Test 61: Input: '9$loKk4abxOhoaboCF0i@3z5FE3Ry5r1mTof##0NsIqpY^jjve*P0 2gY^UjdAF!D7UMZ&7HTJ6DS7% | Result: True
+Test 62: Input: '' | Result: False
+Test 63: Input: None | Result: False
+Test 64: Input: 12345 | Result: False
+Test 65: Input: 'TI7K3&Tu913iEjvmRYEkfmveuRL4i0%$O99g9F6CR*tXglXhNe!DbWla' | Result: True
+Test 66: Input: ['%1MnC9aSxmrLqY%NlD5m32eGLE61%8mN@!J@V!o5C1JT'] | Result: False
+Test 67: Input: None | Result: False
+Test 68: Input: 12345 | Result: False
+Test 69: Input: ['70hy*qk&3#dpWZ1CQ9QTb&zuN2nFM7 EO'] | Result: False
+Test 70: Input: '  abc123  ' | Result: True
+Test 71: Input: 12345 | Result: False
+Test 72: Input: ['vH2TzkFL0Zh4Gzv5Oou@oxILpipf3WrT$*EcHLm#e4IHa6EwemFvxU$ZI5'] | Result: False
+Test 73: Input: None | Result: False
+Test 74: Input: 12345 | Result: False
+Test 75: Input: ['MUVSfjLnR9@G$1L$sxhs$E1l *hmpcLyEM3PR*7f^xa60R$&ZSlhHdwNEEo6ASU0MbZ&a7wiC0iO3f | Result: False
+Test 76: Input: '' | Result: False
+Test 77: Input: '' | Result: False
+Test 78: Input: 'Um9@RZzG' | Result: True
+Test 79: Input: 'unset' | Result: False
+Test 80: Input: 'ab' | Result: False
+Test 81: Input: 'unset' | Result: False
+Test 82: Input: 'unset' | Result: False
+Test 83: Input: None | Result: False
+Test 84: Input: ['&S73*ttFF^JiOLwEk8l oZW09zx!2abMA40 GQRaK2OgrCaP8gO0kqWoG7V^OGYda4xM7f8#E Bcb' | Result: False
+Test 85: Input: None | Result: False
+Test 86: Input: 'kdej!Z5YMgJ$UKQ2&k@jLJesxjq#Tnw^p bulg2^NxMW%S3*ybV@icGm' | Result: True
+Test 87: Input: 'unset' | Result: False
+Test 88: Input: None | Result: False
+Test 89: Input: 'IDm%11iG^B' | Result: True
+Test 90: Input: None | Result: False
+Test 91: Input: 'vxPu!JmeKPDbCs2yghdg5An1fZrcY' | Result: True
+Test 92: Input: '  abc123  ' | Result: True
+Test 93: Input: 'undefined' | Result: False
+Test 94: Input: 'undefined' | Result: False
+Test 95: Input: '' | Result: False
+Test 96: Input: 'undefined' | Result: False
+Test 97: Input: None | Result: False
+Test 98: Input: '' | Result: False
+Test 99: Input: '' | Result: False
+Test 100: Input: 12345 | Result: False
+
+========== Function 5: checkIfValidKeyValue() ==========
+
+Manual tests:
+Input: '-----BEGIN CERTIFICATE-----' | Result: True | Expected: True
+Input: '-----BEGIN RSA PRIVATE KEY-----' | Result: True | Expected: True
+Input: 'randomText123' | Result: False | Expected: False
+Input: '' | Result: False | Expected: False
+Input: 1234567 | Result: False | Expected: False
+Input: None | Result: False | Expected: False
+Input: ['key'] | Result: False | Expected: False
+Input: '-----begin certificate-----' | Result: False | Expected: False
+Input: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA | Result: False | Expected: False
+Input: 'prefix-----BEGIN CERTIFICATE-----suffix' | Result: True | Expected: True
+
+Randomized tests for function 5:
+Test 1: Input: 'SSAGa9E5DJzD9mMV$O7mdnfA6v5RtM#Pm-----BEGIN CERTIFICATE-----' | Result: True
+Test 2: Input: '^rm^rekAUx8eRZ u4Wc8P55u3S1r!ur$Qj5bO0 qi&tt-----BEGIN CERTIFICATE-----' | Result: True
+Test 3: Input: 'e31B#RR^irJoIvAl#BQ9TO#y gjCfqIqC^8twVK$rh#X@EF2bOl0Lt!tnYeX9zwtZjPhq7KF$G----- | Result: True
+Test 4: Input: 'H*A09kgMYs4w%4P0&vMIET6ooqmPNzzRe-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 5: Input: ['YV&t!xJ30L6M*wF4j3bKCiPlvp3!0fPllny1Lz4%C1 FNn1!Tg^4rtuOQ3Q'] | Result: False
+Test 6: Input: 'C7FjCs7y7&zne7Tbqf0fpAoRjvGgQBad&%kIcCC$16d*9BpL%aOqm-----BEGIN RSA PRIVATE KEY | Result: True
+Test 7: Input: 'g6U8Vo9oDa%RugEjohy@u#nmH@LHD$c8oruSdtEexyKF 7JRnvm!up-----BEGIN RSA PRIVATE KE | Result: True
+Test 8: Input: '2fJpy34JBsO l!2Aq7jNcWmK0sU*ayJx!I-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 9: Input: ['gZq3Q7c3HfVdITDgpJ#spd'] | Result: False
+Test 10: Input: None | Result: False
+Test 11: Input: 12345 | Result: False
+Test 12: Input: 'mPloXM^q!VqxWTXizO*F QeyMnA L&tNK-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 13: Input: 12345 | Result: False
+Test 14: Input: None | Result: False
+Test 15: Input: '' | Result: False
+Test 16: Input: ['a05%kl!pQP%lpzaNsG6$eR'] | Result: False
+Test 17: Input: 12345 | Result: False
+Test 18: Input: None | Result: False
+Test 19: Input: 'jaHzSaRD%ExI1U0&u8v4vsYw&UIR8gdInmJ&eD12mdX70PZPKnGnZ58w8uR3Jb1L92we' | Result: False
+Test 20: Input: 12345 | Result: False
+Test 21: Input: 'v8JKd2EdZQI&QcWiXg76S*9fo8kBhxtydlCniQCuGW kwQHaHtYvZ&eL@2$-----BEGIN CERTIFICA | Result: True
+Test 22: Input: None | Result: False
+Test 23: Input: 'jCrXO$z*jB0vjINFpBCx5BcCEadZ!gSsaMi9PQ e0TkjRyW2GAHQ-----BEGIN CERTIFICATE----- | Result: True
+Test 24: Input: 'O6&cSLd9G$^%Us-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 25: Input: 'Pjw1&tuxKibNZQyyp!82CC9QWkJJwCa&C57vEFv9kD$bn4eJbAoaFWTgJgEyFejsfrxFsY&Zzg5X Hd | Result: False
+Test 26: Input: '%fTLOC&%8Cpx!NnwRsVGMaWdnr0HHZMraTOlQErn6XQI3jO9uc9$w25%@GRQnlHq%lZ9UdqmO-----B | Result: True
+Test 27: Input: [' eRq4KupvUQL@aVxwf7WjB#FEWSo&ia73*pk2ES3#IHp%DZXcC$Zc4aNdAcRmJvSg6T4vd@tV9H1JE | Result: False
+Test 28: Input: 12345 | Result: False
+Test 29: Input: 12345 | Result: False
+Test 30: Input: 'DBjhw@0WCtJ$^w1zJh-----BEGIN CERTIFICATE-----' | Result: True
+Test 31: Input: None | Result: False
+Test 32: Input: 12345 | Result: False
+Test 33: Input: None | Result: False
+Test 34: Input: 'XvK*OJTprbx62dUElRtU5dqg#Q2xt7bnwcg0VHLGR^ivKEs#LlaLZ7wT!X5tOlTp&E0zMY1lDI$o8FX | Result: True
+Test 35: Input: ['wSQbDkjZpHFJP*!qWOc52E69YSFVN5*PXf4DwoL !MScGoKzeJePA 2Sl6osKDL9&WCkQWm%'] | Result: False
+Test 36: Input: 12345 | Result: False
+Test 37: Input: 'hfe@^UX1%*48oMFx163Q0PF9RM-----BEGIN CERTIFICATE-----' | Result: True
+Test 38: Input: 12345 | Result: False
+Test 39: Input: None | Result: False
+Test 40: Input: 'Gi0 D^a 1#t5$j8jW*tPc@oFEpDz0g9RxTtCtblr8evCz!j5' | Result: False
+Test 41: Input: None | Result: False
+Test 42: Input: 'F8sgRb$&$Mam4yZ*73tuW!CjLMOv1^e$tZXAIPoziXPLH6pjWuPuFUEKdLAdhXIrwPx%rELmh4IMMgR | Result: False
+Test 43: Input: ['96Ur5f%m0acnd&ExT%'] | Result: False
+Test 44: Input: 'V$-----BEGIN CERTIFICATE-----' | Result: True
+Test 45: Input: 'ugukCIhfwPkg9Er8Kj8tc-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 46: Input: '9PnmAjb&018ioLoOnTzK^iprQx9Wx-----BEGIN CERTIFICATE-----' | Result: True
+Test 47: Input: 'nC2vF4mPEnmd5^r1TH#6tOTzS6z7gW *C5NeI@-----BEGIN CERTIFICATE-----' | Result: True
+Test 48: Input: '39KRDvs3Ar8Xl!3^$BZVyNXXC2!O@1ko#1B$khHlGT%^0Mp-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 49: Input: '%uMJEVb3BMvHTR113fg9VJh@KnG' | Result: False
+Test 50: Input: ['b5HAHl6agMEINYNjZOi**Cn23FnT71 '] | Result: False
+Test 51: Input: None | Result: False
+Test 52: Input: 'uGSGVD@pxQc^hy2bCZOtP2fqttHV7UoWLhdN4sZ^9JpfrMhauUPU2dw@l#kN!8$CMc&!Qrk^2s@%vsl | Result: False
+Test 53: Input: None | Result: False
+Test 54: Input: 'Rh*iPurky!fq$pdQEUBCrylw1JwfjzI5%HMYtL-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 55: Input: 'BuO^peAPSZEyVCz3vk FZGBjUCbBabdu $hp AU&9s3K3ha&*DMet*' | Result: False
+Test 56: Input: ['jjHlJhy4lqNmNuMH9LzRQctc1tQiA3Y%yc82n&^$lTQ$a$uT%zI*QGrjM8bvS#'] | Result: False
+Test 57: Input: 'rfx13K#%sHDG0SNmTV$pB1J#T&VqN2Vg6S#F%#6COw-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 58: Input: 'wyJAOXb1n@aD&Odv@K4EAZBDrGtFdCkD$DNv@ezTKnZRlRCtG79m45LVrjrpK2tGihxr9Q-----BEGI | Result: True
+Test 59: Input: 'yG8PcmJ5btAe pUSxQz%8wM5Lqt#jEn!RglI^Q6bgG$miWP@Bo87C 61&iqldL%zndgP' | Result: False
+Test 60: Input: 'qrAqQgeebYUEAnyYWXe0zQaF 5ka4y5p0fBSH32uAFura0R^zWXhfGJ&YyyUU1ebON6UHdV4S-----B | Result: True
+Test 61: Input: 'rVBSWFB6SorkWizl-----BEGIN CERTIFICATE-----' | Result: True
+Test 62: Input: '6KuKD#fukwbc0Gx#OM#krXosyUJARjH&YhUoWDO!yoLcgt95-----BEGIN RSA PRIVATE KEY----- | Result: True
+Test 63: Input: None | Result: False
+Test 64: Input: 'sFuEl5PY6bCjaDjOxLxh6dDiFDIQqwbF3s!9fOv9U@n3uJN8%XZa-----BEGIN RSA PRIVATE KEY- | Result: True
+Test 65: Input: None | Result: False
+Test 66: Input: 12345 | Result: False
+Test 67: Input: None | Result: False
+Test 68: Input: ['Q5pwT5YliK%E&aM6%a$$iZaG6NYlIHG11i1uwXIJBaQa#kdk8juupWd'] | Result: False
+Test 69: Input: 'I6V*gR$YEiPShzRyC2CcRWLqusbYk%7^ AYnGoXjgfs*XGzuVD2x3Pf^cXdC6kaJjyOosHxGN8puJoI | Result: True
+Test 70: Input: 'r@JDS8Wrl!g JjUEkKwMs@# Jja5W0UbBdv04wPNxok!CUZ!X-----BEGIN CERTIFICATE-----' | Result: True
+Test 71: Input: 'wDUpQ2@5geZPLQqNKZ5v6&mT^x^eM%-----BEGIN CERTIFICATE-----' | Result: True
+Test 72: Input: 'WSq$YSDg2BLTK5jjTKy*2vGXsGayYf6 cyMp3r9E%QRujN 1jDq 0zcZCII9KH9iL5p$ELVzgU!3l$m | Result: True
+Test 73: Input: 'EEKXaXnTgC6lNTVY&auP5Oh-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 74: Input: ['SIkwQJvMnN&Lw$$%u2h^BIPO^j^99ygLfi*Lc9zdZnt'] | Result: False
+Test 75: Input: 'm^N@yGdqbkniZkSeK7ctO&CTy l8CoiNB!a^TbjsmBYjXOzH4T Xx!X52v^&AC3JdB#4zv%pxeBEMM6 | Result: True
+Test 76: Input: '1tov0q%zMElDJEBvwk95HLaKRr2U2Rp6rr*EQxMz24we cmtG0aGt$11OXF#Ik*wT$V&aNcDx hcjXa | Result: False
+Test 77: Input: '#Q2WW61S7xfZ#hqzc-----BEGIN CERTIFICATE-----' | Result: True
+Test 78: Input: 'z!6kEV#5yXLJLNWyyfSEcQ#fqgH#v6wWWX$DHMhGrrg78V6AEZ9-----BEGIN CERTIFICATE-----' | Result: True
+Test 79: Input: None | Result: False
+Test 80: Input: ['8K7kR0ZI6lgNC@3FWEI2zOWIFu8'] | Result: False
+Test 81: Input: ['7f9etd5mjT0KNNcp%T!mwC2dUda33tWGySMZrEJd@6VFf9wrteMlaqUm4m20Wf1Bi3DDaMWWUX 0QH | Result: False
+Test 82: Input: 'UEndzfXhdHairN9bULRhpaA2!PfsTz%DHRyBinE' | Result: False
+Test 83: Input: 'F05WVJ18rzh02B3M%AJGn8L16dZpUY-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 84: Input: None | Result: False
+Test 85: Input: None | Result: False
+Test 86: Input: None | Result: False
+Test 87: Input: '*ld2Taf y4Xip*n$4rH9xP1dW7rVQ1A3JyD&9W$M6k8 pSkw&yFt7XnN!S7#779@#hX-----BEGIN C | Result: True
+Test 88: Input: ['n5iMqQzgo2rqwpdr@4QL03SUEUz3MjtZN1QmhI3nU1gCe!pSnEcXiUY*Ymjmm8tWL4Z5eVr0Evb@h4 | Result: False
+Test 89: Input: 'vDX%i0Eex a4uvySSencwTvxgSd#m9V6fTwws1QmTmIYEV Q3OqMgr7SM1RbSq4jU8uAVKnDovKQ--- | Result: True
+Test 90: Input: None | Result: False
+Test 91: Input: '9rE#!Dxwg9CdG4La24yjKG% 0RCA&EPRsbXG8T99Ed8S#f&pL4^%FxIzExUfZDbgIuNZmuo&RTEKb*$ | Result: False
+Test 92: Input: 'xD8O^IwjY@@4EHXP@4i&7x*WrwYI01!v fD1Kur199VnKpZg28kMAx&Ro1TJA##IyAH@BDdnDsWpQC3 | Result: False
+Test 93: Input: ['f&nAWgY0d!7!v9G!mDjrBMXK#N!IJ3&8RWU%7Yjzn13!9&3HHNtsk&IHfQyvf12UoSec'] | Result: False
+Test 94: Input: ['OtcDC'] | Result: False
+Test 95: Input: 12345 | Result: False
+Test 96: Input: '0Y-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 97: Input: 'yQALRtlqqZOnEubtIrLmlrzpgBcIGrN7r0JlG96axsh%0V$qJT7' | Result: False
+Test 98: Input: '$W1Cw9Jvo&$fVazAs^Dw5y^%3zliNx!5eOv!4fm *x57*hG1mM%gpL^g@2Z &esBsX*m-----BEGIN  | Result: True
+Test 99: Input: 'W!O0r2dP$mKk#-----BEGIN RSA PRIVATE KEY-----' | Result: True
+Test 100: Input: ' uCnf!zndep-----BEGIN CERTIFICATE-----' | Result: True
+
+========== Function 6: scanUserName() ==========
+
+Manual tests:
+Key: 'username' | Values: ['student123'] | Result: ['student123']
+Key: 'user' | Values: ['abc123', 'undefined'] | Result: ['abc123']
+Key: 'user_email' | Values: ['abc123'] | Result: []
+Key: 'admin_user' | Values: ['', 'ab', 'abc'] | Result: ['abc']
+Key: 'USERNAME' | Values: ['  Admin  '] | Result: ['  Admin  ']
+Key: 'password' | Values: ['abc123'] | Result: []
+Key: 'user' | Values: [12345, None, 'validUser'] | Result: ['validUser']
+Key: 'user' | Values: [] | Result: []
+Key: 'user' | Values: ['unset', '12345'] | Result: ['12345']
+Key: 12345 | Values: ['abc123'] | Result: []
+
+Randomized tests for function 6:
+Test 1: Key: None | Values: [] | Result: []
+Test 2: Key: 'user_email' | Values: ['Rv2wC7E1v v30nPk%8QydvfR0hDhXBTWge17XLjVj0Ck6$'] | Result: []
+Test 3: Key: None | Values: [12345, None, '5zTm37OBkLSJ4Y0aOj4S%SI1NGXlc&U#syJj5N%kyunYdWK$TYkSKbAuc47sDzvHG | Result: []
+Test 4: Key: '5pNL$F!yX#R6fB&Dj$7bggZnB$IPVF!1Rpbx1Z8K42ZN^OvP1s5Z^qF' | Values: ['undefined', '5pNL$F!yX#R6fB&Dj$7bggZnB$IPVF!1Rpbx1Z8K42ZN^OvP1s5Z^qF'] | Result: []
+Test 5: Key: 'zg0HT6xpUBaN91CS1D4AUQl2%Ln!LlMa2LkAc@KEZW7IDJb^t4p*0O6HkqTfH@WYQlJStY&gWYu' | Values: [] | Result: []
+Test 6: Key: 'admin_user' | Values: ['undefined', '!$Ewi1iRJspRzw23E!RFQqZ#d^yJn7Cnc1xHTmtitM0vVlBNOKsUdfSJcao#Nf89F | Result: ['!$Ewi1iRJspRzw23E!RFQqZ#d^yJn7Cnc1xHTmtitM0vVlBNOKsUdfSJcao#Nf89Fr4LC1hysDbrkB
+Test 7: Key: 'password' | Values: [] | Result: []
+Test 8: Key: 'user_email' | Values: [12345, None, 'AkWtgv3yVEtMKVr3xOtFy3PcbxZs4o7p2MUh94mkaP28dC^'] | Result: []
+Test 9: Key: 'username' | Values: [12345, None, 'yzGiddixrGqu&r'] | Result: ['yzGiddixrGqu&r']
+Test 10: Key: 'password' | Values: ['ab', 'Mjzz&xspt&TvBxUHRwqkAAN7VP&y1vI$gDd3#2sT3Dq0U&vabhCQ*SgZIPZ5X*iywycYJuYC | Result: []
+Test 11: Key: 'username' | Values: ['undefined', 'XmLwg#l1z5qN4PFWzoE AVzLCIGjMtgp461RfnQ#wIvRE8$wYZD2!^t'] | Result: ['XmLwg#l1z5qN4PFWzoE AVzLCIGjMtgp461RfnQ#wIvRE8$wYZD2!^t']
+Test 12: Key: 'username' | Values: ['2*VV#VqzS7Nk6K*y^VqZ5^Y4kJ2B%h5V^4lsUwlA$P4M5kxRv*1GsSAApA6t$hg2L8#yp$n&Wko6Th | Result: ['2*VV#VqzS7Nk6K*y^VqZ5^Y4kJ2B%h5V^4lsUwlA$P4M5kxRv*1GsSAApA6t$hg2L8#yp$n&Wko6Th
+Test 13: Key: 'password' | Values: ['undefined', 'UrrsegnloBnK!Cu#dO UIhM3A0AIUWeD&'] | Result: []
+Test 14: Key: 'username' | Values: ['ab', 'uLKNU'] | Result: ['uLKNU']
+Test 15: Key: 'password' | Values: ['undefined', '5pq6l7U4sEvPfcYWqWB#4O&Z1Tqj5 YQWie9NhCMPGatixrQT'] | Result: []
+Test 16: Key: 'user_email' | Values: ['undefined', '!^CamE01NKAta9$q2AqJvWSfCF!xfw$ApXyblfd5g#rgxKTYOap59GII8XnyJ#@vj | Result: []
+Test 17: Key: 'admin_user' | Values: [] | Result: []
+Test 18: Key: 'user_email' | Values: [] | Result: []
+Test 19: Key: 'admin_user' | Values: [] | Result: []
+Test 20: Key: 'password' | Values: ['undefined', '7hd^OB!zVyykOGlWoJt boaK^A80aEZZm9U9eK%3HS9!@FAcUO@C'] | Result: []
+Test 21: Key: None | Values: ['ab', 'Hn01FVg^1 iNDn4C&UloqW3dkR$rA35@7^A*sq$CyjyMB3QgJrYd39sL6xL3yh&'] | Result: []
+Test 22: Key: 'username' | Values: [] | Result: []
+Test 23: Key: 'username' | Values: [] | Result: []
+Test 24: Key: 12345 | Values: [12345, None, '6GXh4vnNHqDByf$qevO*4HF1TYGm1vTo!9SGJQ9zh#'] | Result: []
+Test 25: Key: 12345 | Values: ['undefined', '@9T7RO2q$TTiH9&SZOaeXIHj!CX&'] | Result: []
+Test 26: Key: None | Values: ['zQ$p3qQg^$SehxHh'] | Result: []
+Test 27: Key: 'user_email' | Values: ['undefined', 'G6C#s&xO3!TLiRp*R*t4lOT7&TwDDX34fz9blE#0H3CaZkNOXTE7C9TvGI7YwUd$m | Result: []
+Test 28: Key: 'admin_user' | Values: ['undefined', '%q'] | Result: []
+Test 29: Key: 12345 | Values: [] | Result: []
+Test 30: Key: 'user_email' | Values: ['0j8V9U@Yqj!aEfc'] | Result: []
+Test 31: Key: 'RUJzUQGfnp&b%c2cd$2Dgdpk7LNMot*Bi%Ni&HMz' | Values: [12345, None, 'RUJzUQGfnp&b%c2cd$2Dgdpk7LNMot*Bi%Ni&HMz'] | Result: []
+Test 32: Key: 'username' | Values: ['ab', '%dycPxCN1AmcIlI6Z*hV9FSGyuHpZ3&p2Q^KQSOhs*RoGfBscELZF'] | Result: ['%dycPxCN1AmcIlI6Z*hV9FSGyuHpZ3&p2Q^KQSOhs*RoGfBscELZF']
+Test 33: Key: 'admin_user' | Values: [12345, None, '2@fvEyRzC r1J$Uo%bcy7yx4rHH4boAWIQlDAMVahse'] | Result: ['2@fvEyRzC r1J$Uo%bcy7yx4rHH4boAWIQlDAMVahse']
+Test 34: Key: 'wU v K0cO$7OJSqKjABa42rpVbPuwRRqbXYh OTwt1k' | Values: [] | Result: []
+Test 35: Key: 'nhRAkl3Sdlrj@uA0G8^nfAOds$8l9!aeCdMimPIN2IRPBnfjBwN58vlk4sNrMBZrGGvc%79#ckWS5$3QrOags%3!' | Values: ['nhRAkl3Sdlrj@uA0G8^nfAOds$8l9!aeCdMimPIN2IRPBnfjBwN58vlk4sNrMBZrGGvc%79#ckWS5$ | Result: []
+Test 36: Key: 'admin_user' | Values: ['55R08AUQ@ZDN3'] | Result: ['55R08AUQ@ZDN3']
+Test 37: Key: 'username' | Values: ['ab', 'pfg1K'] | Result: ['pfg1K']
+Test 38: Key: 'admin_user' | Values: ['ha*$Xqwi!VvFJDOtd BhUJLeos52Bwi2GUHtdZbp FsSR&FQqRYB&Rg5CvaBpE5y%XNy$Cg7f QTu3 | Result: ['ha*$Xqwi!VvFJDOtd BhUJLeos52Bwi2GUHtdZbp FsSR&FQqRYB&Rg5CvaBpE5y%XNy$Cg7f QTu3
+Test 39: Key: None | Values: ['ab', 'tuKGvN3'] | Result: []
+Test 40: Key: 'admin_user' | Values: ['undefined', 'PKKH@r5bd@4afI^9Uw#Q55%Fh%fhXEdcRmgug&z8EtqVKVZ*$AlOh3boqra%dR4PB | Result: ['PKKH@r5bd@4afI^9Uw#Q55%Fh%fhXEdcRmgug&z8EtqVKVZ*$AlOh3boqra%dR4PBC']
+Test 41: Key: 12345 | Values: ['Bh0H7q pOvE#tJZ$n0NyL8&rS9UBGgX &toi2$B%EzNh96Gi!ijbXPR%AsvoQXFhv*Tza!QqUH7hMC | Result: []
+Test 42: Key: 'admin_user' | Values: ['undefined', '2d6ED8GN3&1Sf^8aVNj2Lv&7S2W@YNCjVpeVLJ@*^r 8%&Zej 2LjjD1L*6iBTSY6 | Result: ['2d6ED8GN3&1Sf^8aVNj2Lv&7S2W@YNCjVpeVLJ@*^r 8%&Zej 2LjjD1L*6iBTSY6lD2XEqJwSPDGt
+Test 43: Key: 'admin_user' | Values: [] | Result: []
+Test 44: Key: None | Values: [12345, None, 'GEhzNZlo4Mz^c^XPlrTjH&7mh@WLomFY*2uynHaR7NjH6eWlRE@SxlZxxWb^!civM | Result: []
+Test 45: Key: 'username' | Values: [] | Result: []
+Test 46: Key: 'user_email' | Values: ['ab', 'EsGcMu0NhZgC'] | Result: []
+Test 47: Key: '6majgzwbR5R*DZ2i7YAXXj4NdJM*UTq$0^8v my9oz2g#36wW7GX' | Values: ['ab', '6majgzwbR5R*DZ2i7YAXXj4NdJM*UTq$0^8v my9oz2g#36wW7GX'] | Result: []
+Test 48: Key: 'user_email' | Values: [12345, None, 'Cp*tP&b#z#@KYQiMe@76jR'] | Result: []
+Test 49: Key: 'xXuZQmx4OFFQ*gW3 4pY1H&Fr2WgBN*8&O#c1!U&m3oYQAaKtE1jKPKRqW$t#01ZO1I!8ih#xBd38oW1!W!kzT%9K' | Values: ['xXuZQmx4OFFQ*gW3 4pY1H&Fr2WgBN*8&O#c1!U&m3oYQAaKtE1jKPKRqW$t#01ZO1I!8ih#xBd38o | Result: []
+Test 50: Key: None | Values: ['2sqOCrY@aaqPR*8%UvtG@U9vh&GP60jT$uq26 hB%0rP$oRxSYOd5XOEJwKpVxV4fHv6 '] | Result: []
+Test 51: Key: 'user_email' | Values: ['7XeFV57HB!W9wbSILBlnYJuqnPQjNWdng j64wlqXY5uFsWn&rIfER!PYwyG #'] | Result: []
+Test 52: Key: 12345 | Values: [12345, None, 'DHfDv'] | Result: []
+Test 53: Key: 'password' | Values: ['ab', 'tHB2hO$Q^kW1bDc0hk9#MqYbBuNzV%Aw%Pd&pxaJ2RV$pTI8nZeWDcm0rOZ*7^E$b^neF^WC | Result: []
+Test 54: Key: 'username' | Values: [12345, None, 'E%G$'] | Result: ['E%G$']
+Test 55: Key: 'hco8rRGQ@#BZNnqWq08fQPAUkaxbgmD9@ikqG1m3wSx0MFlMkCkXKX0&*l*N#sXzPj!IaO66T!^FXs5yzpNXHM' | Values: [12345, None, 'hco8rRGQ@#BZNnqWq08fQPAUkaxbgmD9@ikqG1m3wSx0MFlMkCkXKX0&*l*N#sXzP | Result: []
+Test 56: Key: 12345 | Values: ['ab', 'F'] | Result: []
+Test 57: Key: 'username' | Values: [] | Result: []
+Test 58: Key: None | Values: [12345, None, 'vH97TkPnim2sNz*Vt74gQ*NsbF%iaKZC9hmIUZd6eqEMAFAX'] | Result: []
+Test 59: Key: 'password' | Values: [12345, None, 'fd*g$OaWdhNzZadyuHW%qWmf m@H#4HUVU9xqQw9 1s1yBWR0Vlt'] | Result: []
+Test 60: Key: 12345 | Values: [] | Result: []
+Test 61: Key: None | Values: [12345, None, 'CO3RAiWA$7wJg4vU4KRBKtPce^4Jm0VFsbRNos2w*0h@g&#K49&rW@RVZQ6fzOiVd | Result: []
+Test 62: Key: 'user_email' | Values: ['ZtvamrGhZ$W !fEGJM5yk7mF%E$KRPMGHuxsGuetiR ZPXp $X&EXx  Pr@Kbkt*uuQD3yi!*D5jj' | Result: []
+Test 63: Key: None | Values: ['ab', 'cDRK9&hcYF$rd7&m!U1IMTlv9zne5jfMbMn#M4#Dw!y9xCqEYvLcSNLyfmV'] | Result: []
+Test 64: Key: 'user_email' | Values: ['undefined', 'Ec$7RB$R2mJlXLu!xdfpV5M9G41l0$oEBEu3$1Mj^X3nkGAc'] | Result: []
+Test 65: Key: '' | Values: [] | Result: []
+Test 66: Key: 'username' | Values: [12345, None, 'N7Ff0CVqpTy91^YIyEnU88GT2dxyzPp%3pT6my$F#wls2&xx#LZXpPF$G'] | Result: ['N7Ff0CVqpTy91^YIyEnU88GT2dxyzPp%3pT6my$F#wls2&xx#LZXpPF$G']
+Test 67: Key: 12345 | Values: [12345, None, 'hHN8e3D3u9GL7'] | Result: []
+Test 68: Key: 'user_email' | Values: [12345, None, 'Rv&K$sVJqnm8&lMxL$Fa8@qR%PQ7&DcDTQog^d9rKXr^J9AM'] | Result: []
+Test 69: Key: 'user_email' | Values: ['Nd@M cV^zpG7oCbTFl2fwBRUAXP@zJORAA@xUWBNSFvz@7@NS%Wj8@'] | Result: []
+Test 70: Key: None | Values: ['@2TJ3fUgeSnv#IYweo4VHBSsoK2k^nZWrZgl !u0mo2qT4brmY6@z6lHwO'] | Result: []
+Test 71: Key: None | Values: ['undefined', '$H#g4U#xCg@g&i40Zq4YHoQWEmGMgJuj2k2R'] | Result: []
+Test 72: Key: 12345 | Values: [] | Result: []
+Test 73: Key: 12345 | Values: ['undefined', 'eYG1kYUkfA0ibnJTZg*V*d2WF8cn8R9oE9byRCQ7CWrY'] | Result: []
+Test 74: Key: 'password' | Values: [12345, None, 'WeJ0w63P9eUNomv74C@3u!MLn!m'] | Result: []
+Test 75: Key: 'password' | Values: ['Z7Ik8xMXWNxtw9p2@^3&$Kl1EM#MICNTkrbsqszwD4K0^sBIgcqGylFCizvKh3rfFMYYX@fMiv$9'] | Result: []
+Test 76: Key: 'Kl1bxySAys0' | Values: ['undefined', 'Kl1bxySAys0'] | Result: []
+Test 77: Key: 'username' | Values: ['ab', 'Js838qG 5o!WSw 8zDEa 8g^TjJkpL4Hsih8&F9o4qA3dP7S'] | Result: ['Js838qG 5o!WSw 8zDEa 8g^TjJkpL4Hsih8&F9o4qA3dP7S']
+Test 78: Key: 12345 | Values: [] | Result: []
+Test 79: Key: 12345 | Values: ['undefined', 'xUxYvm^sRBOu7*1HX&7jyJ&h&0 %9UFtGVu1PqV5YN6E#KIg^8dFH&hWSTxCf0ct  | Result: []
+Test 80: Key: 'password' | Values: ['Y23!@oplLHzCI io$DxtGYgfKjZ*79&&VLQfZaZi'] | Result: []
+Test 81: Key: 'vCsYfhPJe' | Values: [] | Result: []
+Test 82: Key: 'user_email' | Values: ['ab', '4m29I&5V$82&nJZIuV&JaHNikrxggU26NllI&eDCZkE#7N'] | Result: []
+Test 83: Key: 'admin_user' | Values: [] | Result: []
+Test 84: Key: None | Values: [] | Result: []
+Test 85: Key: '%nIq jLzC22qj38pVn1oc5Y60YdMPko%c0aoq2WSM5otC2fzIM$tphLYS1Wi^OBb*Sv7zv7kAVMp' | Values: ['undefined', '%nIq jLzC22qj38pVn1oc5Y60YdMPko%c0aoq2WSM5otC2fzIM$tphLYS1Wi^OBb* | Result: []
+Test 86: Key: 'uwYSFT QLzoZj p4cQRR#WKpoXblQAPV&43WZjaE!0LT2CG JH96OLr' | Values: ['ab', 'uwYSFT QLzoZj p4cQRR#WKpoXblQAPV&43WZjaE!0LT2CG JH96OLr'] | Result: []
+Test 87: Key: 'password' | Values: [] | Result: []
+Test 88: Key: 12345 | Values: ['ab', 'Z6mZuJtp*EB4PcaMEZZ1o8kv$F'] | Result: []
+Test 89: Key: None | Values: ['undefined', 'SoHzz%g 43RbogD#2Uz^hu15YD&7sJp&qFMe2@Yj%cxF$gnM@0FQ$MqFrsd6KRJC1 | Result: []
+Test 90: Key: 'username' | Values: [12345, None, '%v!zLQmh6WB6JeKdxwSBav4pCFG0PU!En'] | Result: ['%v!zLQmh6WB6JeKdxwSBav4pCFG0PU!En']
+Test 91: Key: 'admin_user' | Values: ['ab', '*qOWX'] | Result: ['*qOWX']
+Test 92: Key: 'admin_user' | Values: [] | Result: []
+Test 93: Key: None | Values: ['YsaCe$^mD*jcqeB Afw'] | Result: []
+Test 94: Key: 'user_email' | Values: ['hNdTM@VjVTqW7$nmz!KJZ'] | Result: []
+Test 95: Key: '3p45yEUJQ8hbPBh29ducle174ai33%@2r157!XXJhc27tOsOz6aW8x' | Values: ['3p45yEUJQ8hbPBh29ducle174ai33%@2r157!XXJhc27tOsOz6aW8x'] | Result: []
+Test 96: Key: 'username' | Values: ['6XGyENWT#yUIk*fkRbSG9U#m8VSuCBgQydB8uj*CHuY@w#j3Wj5^'] | Result: ['6XGyENWT#yUIk*fkRbSG9U#m8VSuCBgQydB8uj*CHuY@w#j3Wj5^']
+Test 97: Key: 'BjZCanQj5CM$ VIdCA706ul@6Jjg%wt&yy07aw77vBemz8ykS#@x2nit$bR6qVrjYiQ!$P$@qh5#Tf95M4Ks#8WT!I2k!dk$E' | Values: ['undefined', 'BjZCanQj5CM$ VIdCA706ul@6Jjg%wt&yy07aw77vBemz8ykS#@x2nit$bR6qVrjY | Result: []
+Test 98: Key: 'gI%9@KJU&5Okw*yG21EpxJGu^yjpX' | Values: ['ab', 'gI%9@KJU&5Okw*yG21EpxJGu^yjpX'] | Result: []
+Test 99: Key: 'admin_user' | Values: [12345, None, 'k1 6kw1jwxeHLNnbdrxq0n&l FHAAdjMJwXJfVdHoW6YBznA1jjUc7Y%s^pTi5f$z | Result: ['k1 6kw1jwxeHLNnbdrxq0n&l FHAAdjMJwXJfVdHoW6YBznA1jjUc7Y%s^pTi5f$zP9B']
+Test 100: Key: None | Values: ['ab', 'Gtoe48gi8q6!3%lERcbdoSqvQzYX5YS0Lg%KdY%!iOkRpF$KIu9^oilqQsc!aFW*Z!!L4NvH | Result: []
+
+========== Function 7: scanPasswords() ==========
+
+Manual tests:
+Key: 'password' | Values: ['abc123'] | Result: ['abc123']
+Key: 'pwd' | Values: ['secret123'] | Result: ['secret123']
+Key: 'password_hash' | Values: ['abc123'] | Result: []
+Key: 'password_file' | Values: ['abc123'] | Result: []
+Key: 'passwd' | Values: ['abc123', 'undefined'] | Result: ['abc123']
+Key: 'PASSWORD' | Values: ['  MySecret  '] | Result: ['  MySecret  ']
+Key: 'username' | Values: ['abc123'] | Result: []
+Key: 'password' | Values: [None, 12345, 'validPass'] | Result: ['validPass']
+Key: 'password' | Values: [] | Result: []
+Key: 'password' | Values: ['', 'ab', 'abc'] | Result: ['abc']
+
+Randomized tests for function 7:
+Test 1: Key: 'i6p8D&lNsFEYpo8#' | Values: ['ab', 'i6p8D&lNsFEYpo8#'] | Result: []
+Test 2: Key: None | Values: ['undefined', 'OVcCUC@M goUs KZP g&U*4yksi91HWHYvY%4r^gWZP$065YOsfrOoh'] | Result: []
+Test 3: Key: 'username' | Values: [12345, None, 'BOmCEIIOzNf7vI fy2 bMMvEIjoRWICzbgfRxLau1DrR1sPaaZ^g%3#rGQwS4Q^y# | Result: []
+Test 4: Key: '*h7TzWRl!HiWvR7HJSm7D6PKCNMTN1c1yQoyA&966upXn8t!dBkCIE4!Q540KUBR6S*0y75q8#9TYjb' | Values: ['undefined', '*h7TzWRl!HiWvR7HJSm7D6PKCNMTN1c1yQoyA&966upXn8t!dBkCIE4!Q540KUBR6 | Result: []
+Test 5: Key: 'username' | Values: [] | Result: []
+Test 6: Key: 'password' | Values: [] | Result: []
+Test 7: Key: 'pwd' | Values: [] | Result: []
+Test 8: Key: 'password_hash' | Values: ['9J435s0fIK0JssscNOw0ponSG@E76kR3izo#cj^UCnbQ@#z&z&*cQQ5t4emG$bk*RpN$au'] | Result: []
+Test 9: Key: '^jc 8%i#v!3cq&#yLYpKF6Q!PL1tYTxLh8MI9nKj%8P9gy9zHDLLZxycdKOZ8S7sJBVy62Ku0!80KjsCuqxF8' | Values: [12345, None, '^jc 8%i#v!3cq&#yLYpKF6Q!PL1tYTxLh8MI9nKj%8P9gy9zHDLLZxycdKOZ8S7sJ | Result: []
+Test 10: Key: 'password' | Values: ['ab', 'zX2o9Kfe1jkFxF7S%tOmuYiKkuP5IHcJY!@Qu7O0GsZ@EjWyD8ixPyclFFS4Aik3kkIz5%6^ | Result: ['zX2o9Kfe1jkFxF7S%tOmuYiKkuP5IHcJY!@Qu7O0GsZ@EjWyD8ixPyclFFS4Aik3kkIz5%6^Xoh#Td
+Test 11: Key: 'pwd' | Values: ['ab', 'R1v5PcDYufg#WN2gYGqBBd%WreWcO&KJyW*cA2nfh7mlucYW0Y%EJd#V@MTK% eLov^Fh12E | Result: ['R1v5PcDYufg#WN2gYGqBBd%WreWcO&KJyW*cA2nfh7mlucYW0Y%EJd#V@MTK% eLov^Fh12Er!!50M
+Test 12: Key: 'username' | Values: ['ab', 'F8tOwLVv^BR*OXr5xFwkRakA418%5t^BD K&i mj3kVU*TsNj#qoINt*VeKI'] | Result: []
+Test 13: Key: 'pwd' | Values: ['ab', 'Jr$3xB4@VFC6$*6GBWdze0$TIET%s&#lcDsEnrrdu'] | Result: ['Jr$3xB4@VFC6$*6GBWdze0$TIET%s&#lcDsEnrrdu']
+Test 14: Key: 'FGhAdxSg&y^byAhp!MdgsnnnN9HEYo8VXdtoMac*4Rf6dzjfsG73$P2' | Values: ['ab', 'FGhAdxSg&y^byAhp!MdgsnnnN9HEYo8VXdtoMac*4Rf6dzjfsG73$P2'] | Result: []
+Test 15: Key: 'pwd' | Values: ['undefined', 'b8HXySgiuw*6d%aIZ0ApEa1@*hNGy%6h q7drRFrgDDCdpC#&yb2rxyD%@VC@1kZi | Result: ['b8HXySgiuw*6d%aIZ0ApEa1@*hNGy%6h q7drRFrgDDCdpC#&yb2rxyD%@VC@1kZia&#8$$NcPw^']
+Test 16: Key: 'password_hash' | Values: ['undefined', 'XgB9Q5*z4O'] | Result: []
+Test 17: Key: 'username' | Values: ['ab', 'SA'] | Result: []
+Test 18: Key: 'wf9x6@Pn9YqkmWDLx$xhbZv8UeYMcwdpu3ZpD2aI2XnXdPMuC q$cTgG61FhnX!m@7pp#60gT8ALGQAzg^qWNcX*W' | Values: ['ab', 'wf9x6@Pn9YqkmWDLx$xhbZv8UeYMcwdpu3ZpD2aI2XnXdPMuC q$cTgG61FhnX!m@7pp#60g | Result: []
+Test 19: Key: 'username' | Values: [12345, None, '2RMrUIp@uJ'] | Result: []
+Test 20: Key: 'BX4v ' | Values: ['undefined', 'BX4v '] | Result: []
+Test 21: Key: 'passwd' | Values: [12345, None, 'xo7HV8 9asmaMUEUZFP6D1*6U36eNK90bR%p7PetO5eHdnjXVLy7VXG683gVGXJ!h | Result: ['xo7HV8 9asmaMUEUZFP6D1*6U36eNK90bR%p7PetO5eHdnjXVLy7VXG683gVGXJ!hNEU0#vcIowQB4
+Test 22: Key: None | Values: [] | Result: []
+Test 23: Key: 'password' | Values: ['zijiZsF*JRA*$V^UvMAQP1mk'] | Result: ['zijiZsF*JRA*$V^UvMAQP1mk']
+Test 24: Key: 'oX@EPk5hgDPnAWpf2HpwBj4ZHqxxEmjV3^sJiNC8PuAGOljPfTKx%4OtZ7A1Uw&XJI7fvfivvwyJXe' | Values: [] | Result: []
+Test 25: Key: 'pwd' | Values: ['ab', 'cP@Gdtc3BXAT nRnOCA6GaKwbOt2P$sh3ev83QsntPi^h'] | Result: ['cP@Gdtc3BXAT nRnOCA6GaKwbOt2P$sh3ev83QsntPi^h']
+Test 26: Key: 'pwd' | Values: [] | Result: []
+Test 27: Key: 'password' | Values: ['undefined', 'xfS00amuhxeK#xr6L^xipnBZ'] | Result: ['xfS00amuhxeK#xr6L^xipnBZ']
+Test 28: Key: 'y%4e#X!NFRVZMOXm5Qm59ThuO#tihaf5&XCOni8Dk#66cF@kRJvvRJ&BzvfMG%QrB!' | Values: ['ab', 'y%4e#X!NFRVZMOXm5Qm59ThuO#tihaf5&XCOni8Dk#66cF@kRJvvRJ&BzvfMG%QrB!'] | Result: []
+Test 29: Key: '#wtTi#w4ZNbgn' | Values: ['undefined', '#wtTi#w4ZNbgn'] | Result: []
+Test 30: Key: None | Values: [] | Result: []
+Test 31: Key: 'password_hash' | Values: ['ab', '5Hc2R'] | Result: []
+Test 32: Key: 'username' | Values: ['ab', 'MT#ECHdM!9IjcUmuWb7X!AfW51YJ$uG*ymy!F5 Qom EZ1YPwnNhN4KnBnVl7MEb!0cm!z#2 | Result: []
+Test 33: Key: 'username' | Values: [] | Result: []
+Test 34: Key: 12345 | Values: ['undefined', 'W1!^i#FwPr8@pgR^q @ Jlr5Zx&@Vbq$g4rDMAgcdekfrMFjsEENLTSneOO98ojbn | Result: []
+Test 35: Key: 12345 | Values: ['ab', 'gA3Y4Q1%NY#6IHFAeJGf4Rf&pGTltHczPw0DK6T46piNWJ*U3ZcS4yIwxnO2MxUZc@6Q2PFV | Result: []
+Test 36: Key: 12345 | Values: [12345, None, 'td@zUZ1Vs%8F%KQDH&!M4$lYZ*42cc3Wat2RJ& 3uhFVMb%g@^*NDfD^kE2v^JXND | Result: []
+Test 37: Key: 'username' | Values: ['undefined', '5W1Te4q*4FQ0%Os7lHuLh%ngE*rr5$W5g3lAf5err1tZk@5Hc5&WojgUki6sTi7@T | Result: []
+Test 38: Key: None | Values: ['93F r15NVwEiD&w2ORtk4gt6wF2!MkLZSeh8P8wc4jyAqydoV%xTKcb5w9YKP!SGps4ujmXHIr3tB4 | Result: []
+Test 39: Key: 'password' | Values: ['undefined', 'O!$BMi0G54JQ35N#9UAPjb8blz5zoEgEO 85kSrcOCjV@hHoW'] | Result: ['O!$BMi0G54JQ35N#9UAPjb8blz5zoEgEO 85kSrcOCjV@hHoW']
+Test 40: Key: None | Values: ['AUqWXPrTKL^%GOl$'] | Result: []
+Test 41: Key: None | Values: [12345, None, '8PsDs$vX@YzGKiFnhYuZUkZLjkW#lQo9#HhD5Y2tcZBVhlAJ^&y%Y5LQc3uTPm^LY | Result: []
+Test 42: Key: '!e#HhbmNNeGc5 dS7H8#hjHn^%0' | Values: ['!e#HhbmNNeGc5 dS7H8#hjHn^%0'] | Result: []
+Test 43: Key: 'password_hash' | Values: [12345, None, 'lXV R6XLDYaekbUH9^iP1tmQTwDcqfxS3SZ^iz4cla%LeEaQ%Ha^0ipbFSEUK3xWy | Result: []
+Test 44: Key: 12345 | Values: ['98#h3$Y!F&F@N!DK7%@^LFS^gC5FT*ugFqPM@pHflO!h0zVLk@* FbFuIPBeKFBP*@#jd&3&V^l^&' | Result: []
+Test 45: Key: 'password' | Values: ['ab', 'z@  krb3GJO3iqYm3B'] | Result: ['z@  krb3GJO3iqYm3B']
+Test 46: Key: 12345 | Values: [12345, None, '38!xIMCRXoo#f#rTynPwZMRW FZF&04EbtA73rF 30f9Iv^nNfZ6#q#GnfzHIvax* | Result: []
+Test 47: Key: 12345 | Values: ['undefined', 'tIzqeh0J'] | Result: []
+Test 48: Key: None | Values: [] | Result: []
+Test 49: Key: 12345 | Values: ['undefined', 'IBNiJ0yTPw!$fzuSKLQJ HvtlEWNXDRQ'] | Result: []
+Test 50: Key: 12345 | Values: [] | Result: []
+Test 51: Key: 12345 | Values: ['^QB!%uE97IPnIZR g!j 5Jf1W wZWjaMUl#i9zfcty4mv tWkgxCSqpWclnjjrM^bdJw817etlkuv1 | Result: []
+Test 52: Key: 12345 | Values: [] | Result: []
+Test 53: Key: 'pwd' | Values: ['undefined', 'yFejz^xw$u%mBEyWP4O9RmY7&y%g!6prdlR0*TxmuFnY7'] | Result: ['yFejz^xw$u%mBEyWP4O9RmY7&y%g!6prdlR0*TxmuFnY7']
+Test 54: Key: None | Values: [12345, None, '99p$Wh yrXzG$^4f0DV*c$BUVQdY7nrpsr61O4Prl1$aeSl@FYqlK8K!FMVhQpMAc | Result: []
+Test 55: Key: 'passwd' | Values: [] | Result: []
+Test 56: Key: 12345 | Values: ['ab', 'pn8df4lPkb3z1w*nkRAg V%O@Nb5WV5odMMp uJ'] | Result: []
+Test 57: Key: 'username' | Values: [12345, None, 'd*J'] | Result: []
+Test 58: Key: 'pwd' | Values: [12345, None, 'EBRWp$6WOvKJ!0#bxPxSlHnB1k53x0lr^Y!$6Rl&Ztm3Wrr!ECd'] | Result: ['EBRWp$6WOvKJ!0#bxPxSlHnB1k53x0lr^Y!$6Rl&Ztm3Wrr!ECd']
+Test 59: Key: 'passwd' | Values: ['ZBM*9CJM10X^%Rm*Q*@1W4U#zKEYDgVt8*qU9MMiPnHP5T4o&Q3SR5gVl%bBg2makPzp$r6TWWua'] | Result: ['ZBM*9CJM10X^%Rm*Q*@1W4U#zKEYDgVt8*qU9MMiPnHP5T4o&Q3SR5gVl%bBg2makPzp$r6TWWua']
+Test 60: Key: 'pwd' | Values: [] | Result: []
+Test 61: Key: 'username' | Values: ['97!6muvq 3K3i#wZvRi*eYNaILncsdq Za9%oSOi7lBWb99p'] | Result: []
+Test 62: Key: 12345 | Values: ['qW1nGlk9!ghFOZl^0lBWh1CJiE$40DjQmgnCsmF3mcOfW%xTb^a4fL3eyF4aswMDIe3JE'] | Result: []
+Test 63: Key: 'aUqbFtuc%qx@f#FGQF%jnb8Mqah1enb@8LfRccvCeVT78HfgdBM%8O#N^Sg@3sd0QvvW%MUiei ^t#XJXGDf9jO0gckgD' | Values: ['aUqbFtuc%qx@f#FGQF%jnb8Mqah1enb@8LfRccvCeVT78HfgdBM%8O#N^Sg@3sd0QvvW%MUiei ^t# | Result: []
+Test 64: Key: None | Values: [] | Result: []
+Test 65: Key: 'pwd' | Values: ['ab', 'l&Hx*qqwaBl8Dntes!gCn!*m!pm9Nmpzctz4i#UvtukfHsOuOHu'] | Result: ['l&Hx*qqwaBl8Dntes!gCn!*m!pm9Nmpzctz4i#UvtukfHsOuOHu']
+Test 66: Key: None | Values: [] | Result: []
+Test 67: Key: 12345 | Values: ['ab', '0BZA9SrFvh544KI^SBaf2FyahlaZnDasd#IN5M4&Kqj$eBf1RuA8R2R51G!l%TuttsaH7mYL | Result: []
+Test 68: Key: 'username' | Values: [] | Result: []
+Test 69: Key: 'password_hash' | Values: [12345, None, '48dU5288PTmtW8E!oSJWP%Rk6VycaN1yY%uD0Hw7Me VRIYxRDwZ1bezb4'] | Result: []
+Test 70: Key: None | Values: [12345, None, 'fLJJFLU# @npKuYRI55dr*0We5ugUrU9dmbQop#MZWeP%I*%JGGr'] | Result: []
+Test 71: Key: '^AzvRer&hx9rz0h#jSOAqdR1nrU!oW*wUw1cbAbj4bFYw 0v5Hl%#Du*0sjX7PrmuFxHllcq4&KoGhAms N@Q@Z^vQ^BZSeYP' | Values: [] | Result: []
+Test 72: Key: '  E2k6as&m9*!0AMxJaeP2Qyd@vGd%WqI1^#0#XeXVG@cTrXEVhgVaIR40BtI7IumJ$!911I@ygzd#B%ezHX' | Values: [] | Result: []
+Test 73: Key: 'password_hash' | Values: [12345, None, 'D9D*@*OD0BCbOAiD9fox*nsAfkCCQfkY#G0w7XBIvI1KRCoO%elSsoO6n25ZDjaiI | Result: []
+Test 74: Key: 'passwd' | Values: ['ab', 'HTzGBZlRve4!7Yp0Hb1vLYvXB1xWqyDiK1ar*a78VZxVDjex$&!Yg'] | Result: ['HTzGBZlRve4!7Yp0Hb1vLYvXB1xWqyDiK1ar*a78VZxVDjex$&!Yg']
+Test 75: Key: 'username' | Values: ['undefined', 'fIQ5oBBqU%vmfrD8PtaoWRYVQ cpzyWVhoY0iW^xGgSd53rAJNGeX2xu8uMfz4QJK | Result: []
+Test 76: Key: 12345 | Values: [] | Result: []
+Test 77: Key: 'pwd' | Values: [] | Result: []
+Test 78: Key: 'pwd' | Values: [12345, None, 'Za^ tENL0rU1KJLelpg&4D!jtJKdcxdb'] | Result: ['Za^ tENL0rU1KJLelpg&4D!jtJKdcxdb']
+Test 79: Key: 'password' | Values: ['ab', 'iw32ab$V&$GK%sF1qvJrCO6TcQhhL^Aeph&yiUTUYzeg#Unzv'] | Result: ['iw32ab$V&$GK%sF1qvJrCO6TcQhhL^Aeph&yiUTUYzeg#Unzv']
+Test 80: Key: 'password' | Values: ['ab', 'lOemOS0PZq2rMFDH8cS77L%@7@37bpR*NLuVU'] | Result: ['lOemOS0PZq2rMFDH8cS77L%@7@37bpR*NLuVU']
+Test 81: Key: 'passwd' | Values: ['KCl1VS96Ym1r'] | Result: ['KCl1VS96Ym1r']
+Test 82: Key: 'username' | Values: [12345, None, 'i%NNip9fHDy6CGfjY!VNjcq$L*F5tzS#q7oaFLh9m1H$Ay!e$u7HszXvqzmF'] | Result: []
+Test 83: Key: 'username' | Values: [] | Result: []
+Test 84: Key: 'passwd' | Values: ['ab', 'Zm@pHoNUtNF9nLO9$4lZ^g4&%Xj1a% ByWrZ#zyt7Rw@@$g2dqCb#'] | Result: ['Zm@pHoNUtNF9nLO9$4lZ^g4&%Xj1a% ByWrZ#zyt7Rw@@$g2dqCb#']
+Test 85: Key: None | Values: ['undefined', 'EnV9a*P1^zh6JYUgk0A'] | Result: []
+Test 86: Key: None | Values: ['undefined', 'CMB&oFdW6%mbmzFK4TC%VBfobNBhlB@Kb^XCRK53Vtfg5r8Y8WqgYWBqAm1kt7vua | Result: []
+Test 87: Key: '@y2hawEcZ2104mBaDbhs' | Values: ['undefined', '@y2hawEcZ2104mBaDbhs'] | Result: []
+Test 88: Key: 'pwd' | Values: [12345, None, '6S#Z@jwfbBIMwH%8kfy!#t@2Oy08afe$W1RAlUby%cEFry%U3JfG1z0eN4Nl1Pl6m | Result: ['6S#Z@jwfbBIMwH%8kfy!#t@2Oy08afe$W1RAlUby%cEFry%U3JfG1z0eN4Nl1Pl6m']
+Test 89: Key: 12345 | Values: [12345, None, 'UdP zhFBa*lRl&81HqYt$e@ud6Wld1IQ53rq&u1%*WqTzoPs7NzLn*LT6uDrjUK5x | Result: []
+Test 90: Key: None | Values: ['tAAajBZ284skNMnKoTz84WPuvP2ibC2x*AWEN^%p0ECLGk7NrrBtR!K1poS*rA0!CLMym57!u9gs5I | Result: []
+Test 91: Key: 12345 | Values: [12345, None, '$V2ryo@M8P$K0uhV&wStpHYlhWUJU4WE$PBJmDvecMx $D%hkxHl7Nk27lINTLAUs | Result: []
+Test 92: Key: 'passwd' | Values: [12345, None, 'dq9iZw3F IPLl0J@1vGos YO0k9i8$InDS! F%K77X%&rV##7w*0'] | Result: ['dq9iZw3F IPLl0J@1vGos YO0k9i8$InDS! F%K77X%&rV##7w*0']
+Test 93: Key: 'passwd' | Values: [] | Result: []
+Test 94: Key: 'password' | Values: [] | Result: []
+Test 95: Key: None | Values: ['ab', 'FCwUx0ml&i9*txX^JEfNaNe*K^Gnp3FN%UBz7jhiF yzJz^SA'] | Result: []
+Test 96: Key: 'password' | Values: ['ab', '@sg2yVP8XPU%wCkCwbBnVeg4^9F^fPHKPp7m4s95xTVSIWh%DgtAw%5Exkk84#2'] | Result: ['@sg2yVP8XPU%wCkCwbBnVeg4^9F^fPHKPp7m4s95xTVSIWh%DgtAw%5Exkk84#2']
+Test 97: Key: 'username' | Values: ['undefined', '*atXlZfNt2N!'] | Result: []
+Test 98: Key: None | Values: [] | Result: []
+Test 99: Key: 'password_hash' | Values: ['undefined', '3kiYZyLn3d6sKN7PXwfmaPapZsEDWJ#iDz8$SouOyeqJVCUCyLkZ%!'] | Result: []
+Test 100: Key: None | Values: [] | Result: []
+
+========== Function 8: scanKeys() ==========
+
+Manual tests:
+Key: 'secret_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----'] | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Key: 'username' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Key: 'secret_key' | Values: ['abc123'] | Result: []
+Key: 'secret_key' | Values: [] | Result: []
+Key: 'secret_key' | Values: [None, 12345] | Result: []
+Key: 'SECRET_KEY' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Key: 'private_key' | Values: ['abc123', '-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Key: 'secret_key' | Values: ['-----begin certificate-----'] | Result: []
+Key: 12345 | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+
+Randomized tests for function 8:
+Test 1: Key: 12345 | Values: [] | Result: []
+Test 2: Key: None | Values: ['MJv5b1VG@S!2rV4w1dBXZrPLrTd %wfDVTQu0FGVe O3pD$99xZ3x3j*iN1m^x'] | Result: []
+Test 3: Key: 'RGJOjVJ3A6u' | Values: [] | Result: []
+Test 4: Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'WOYNS54bNTbc0m6VQCwwwyrP1dXFS3 aKas%KInlm8@ | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 5: Key: '^GVWJp#3j42LIdVaYPQsHHSWmK^D%' | Values: [] | Result: []
+Test 6: Key: 'private_key' | Values: [] | Result: []
+Test 7: Key: 'JVH4@1G1m2AEUr dk1B $AkzLZ@Iwa&10UmWUvGB^DW%nAsX3oC%hOm&FCvp9cwS7B pbUok$4dWBeK9&58dv#hoU2@n%Z1 S' | Values: [None, 12345] | Result: []
+Test 8: Key: '%ISl4w1BGXxvQYcgmPQRQguM*%aUOpXh*BOHsbeEMMfJfj' | Values: ['%ISl4w1BGXxvQYcgmPQRQguM*%aUOpXh*BOHsbeEMMfJfj'] | Result: []
+Test 9: Key: 'username' | Values: [] | Result: []
+Test 10: Key: 'Uwaa#NWDQ5sJfp' | Values: ['-----begin certificate-----'] | Result: []
+Test 11: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', '^A63u2rpvFtO*oI@k4%E@JRfapuNTr d&iuwSrjDS9T | Result: []
+Test 12: Key: 12345 | Values: [None, 12345] | Result: []
+Test 13: Key: 'private_key' | Values: ['-----BEGIN RSA PRIVATE KEY-----', '*nq%#32xo!nYR'] | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 14: Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'VbC5JZiCaIISSJ9kXHn8Ed%GP5Z98DOU Jxxa!dTtzd | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 15: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'wg!38GcJJaxwoNanBRHFpRA20*y48DDm3LwMN36n9Kx | Result: []
+Test 16: Key: 'ha%1VF@j*umW5LRJeS#5LkyJ13Sdbui4geH^2' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 17: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'CaVEWiyABFquYF'] | Result: []
+Test 18: Key: None | Values: [] | Result: []
+Test 19: Key: 'jSb!OW$BRvrFyX@6^$pUopujlz2$gcZqe2vTntT3SYCrR2Zsp#YbX9Z9M0JlwvWA0dP^oJaP&@&' | Values: [] | Result: []
+Test 20: Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'pb8MAhmgdBx$B'] | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 21: Key: 12345 | Values: [] | Result: []
+Test 22: Key: None | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 23: Key: '@5Va4tVws2t4Eizuxygo6EkgL%9zfaVtj&zkIaC' | Values: [] | Result: []
+Test 24: Key: None | Values: ['e#TLmalfBocVUpLh3kHGr!iFZFER#49P72MFY1PkOtR3oITJ 61CJYQ!#xCEFJ2cfiY3!IQyv#NLnh | Result: []
+Test 25: Key: 'bCt6lEM99pLX#Tznht!@NMgIsgw5bAEJ8qAeC^D mk9JTj%&h3 k&ET%3x^ieuf97' | Values: [None, 12345] | Result: []
+Test 26: Key: 12345 | Values: ['-----begin certificate-----'] | Result: []
+Test 27: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'm*1pDQLHy*UUt$MMza01&RdnFkSfqzPJuoh1VPsifCg | Result: []
+Test 28: Key: 'secret_key' | Values: [] | Result: []
+Test 29: Key: None | Values: ['a71x24qz4 zAHEzsr^kn$L1IgCxElP&AFFfvdHJnjJW%8J42l*wG#S#$QYCZ9h&w^gsZiu5wzvDp#% | Result: []
+Test 30: Key: None | Values: ['y0as@U4%C#GBo!iVGL8VL6gl%&HB^Daee2U0w83ZY9N&8fDttWvU ei!H!U%k#Lj^eE u'] | Result: []
+Test 31: Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'EKCp5%5gXR'] | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 32: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'Ewe1usn$gE9PwE3Tug!H U%TuE!rhW^M8dIE71GAh4L | Result: []
+Test 33: Key: 'QIOJ' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'QIOJ'] | Result: []
+Test 34: Key: 'username' | Values: ['ZBJCo!Q@uETgyt5Z$T%B0K@RKL0UB4gi&6GPQ!k6lrfxIjaW7Ky1EEWX&'] | Result: []
+Test 35: Key: 'tls.crt' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'tmUJkwIX9m3WvkRnFqIhUGRR'] | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 36: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 37: Key: 12345 | Values: [] | Result: []
+Test 38: Key: 'z8WIR&RCVmoPGpZh&3fPgwh@fUdcxA2d9CO^75Y!mjZm8#' | Values: [None, 12345] | Result: []
+Test 39: Key: None | Values: [None, 12345] | Result: []
+Test 40: Key: 'secret_key' | Values: ['-----begin certificate-----'] | Result: []
+Test 41: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 42: Key: 'tls.crt' | Values: [] | Result: []
+Test 43: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 44: Key: 12345 | Values: ['4BmUeVAxbryb9'] | Result: []
+Test 45: Key: 'private_key' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'JfEt^I2ZBn25SX@3lrPCez&hK$tQu2TR1rv%Mn@eg4r | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 46: Key: 12345 | Values: [] | Result: []
+Test 47: Key: 'private_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Test 48: Key: 'tls.crt' | Values: [] | Result: []
+Test 49: Key: 'username' | Values: ['-----begin certificate-----'] | Result: []
+Test 50: Key: 12345 | Values: ['XrHCNGYPrKVOtQ48&FJIJM$fuFY8lAS4w7u0IfKjusYa5Oj3t3rd$DF$uC4wfooef!ZKAFp!5HXZY  | Result: []
+Test 51: Key: 'secret_key' | Values: ['U^ODf4N8$lZ@'] | Result: []
+Test 52: Key: 'username' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 53: Key: 'v91B!VXDhZI8!0l3hiN6gd' | Values: ['v91B!VXDhZI8!0l3hiN6gd'] | Result: []
+Test 54: Key: 'username' | Values: ['OV9zINC0B'] | Result: []
+Test 55: Key: 'secret_key' | Values: [None, 12345] | Result: []
+Test 56: Key: 'UfUdL#pzHVq13B0WwiGfc4Ef7G1h0!aFHrJ*zFLEI4EIWQl6' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 57: Key: 'tls.crt' | Values: [None, 12345] | Result: []
+Test 58: Key: None | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 59: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 60: Key: 'secret_key' | Values: ['-----BEGIN RSA PRIVATE KEY-----', '5O^1teXwUDYR8S@BO8rA4uHRd6wNrsbILb8EA a^d$4 | Result: ['-----BEGIN RSA PRIVATE KEY-----']
+Test 61: Key: 12345 | Values: [] | Result: []
+Test 62: Key: 12345 | Values: [] | Result: []
+Test 63: Key: 'private_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Test 64: Key: None | Values: ['f6*iHy*tQtZr7JMFZcURDjL6$Ft$raiFu&jQXKwESwy8kx3CmmR l*DRdVh sqlY$NVL R57VRBlTr | Result: []
+Test 65: Key: 12345 | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'v2lkqzTcZkE98Tc4fQc#fdhB7QwywZcg!98j0Iv1X5a | Result: []
+Test 66: Key: 'username' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 67: Key: 12345 | Values: ['07lq5h$tq#r&j&GtTuqYkXyGE$JTuYu8HGsTBtSk90KUvNaF@UfcONumKPrAsiJEJ&H'] | Result: []
+Test 68: Key: 'tls.crt' | Values: [None, 12345] | Result: []
+Test 69: Key: 'private_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Test 70: Key: None | Values: [None, 12345] | Result: []
+Test 71: Key: 'V43m#WHnf!ls4MjUFFng9vUt3iYAt&O*2BSV' | Values: ['-----BEGIN RSA PRIVATE KEY-----', 'V43m#WHnf!ls4MjUFFng9vUt3iYAt&O*2BSV'] | Result: []
+Test 72: Key: '' | Values: ['-----begin certificate-----'] | Result: []
+Test 73: Key: 'secret_key' | Values: ['-----begin certificate-----'] | Result: []
+Test 74: Key: 'Ejbzht0D^fCCGAagxYq 2anUyAvA787C0!ZPH*feaKR44krRv92nwIbDgA7p7G74w3!l' | Values: ['Ejbzht0D^fCCGAagxYq 2anUyAvA787C0!ZPH*feaKR44krRv92nwIbDgA7p7G74w3!l'] | Result: []
+Test 75: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 76: Key: 'a3cYexIx b5n2%B8Zg7B2LeblL^1C' | Values: ['-----begin certificate-----'] | Result: []
+Test 77: Key: 'tls.crt' | Values: ['TFDxOVl5ph#Cq*g'] | Result: []
+Test 78: Key: None | Values: ['-----BEGIN RSA PRIVATE KEY-----', '6ehZYBPbtFdEvQey5eg2R#JOg9Sf*l4LdS7EWT6L@7v | Result: []
+Test 79: Key: 'v%DTht&yJp fOfj9Cp%7*F1XHLO8lJqUzAotMmrSiw8HQ3VA*oM@*5r#ozJpJiwlwWYkqXgoy04!xF' | Values: ['v%DTht&yJp fOfj9Cp%7*F1XHLO8lJqUzAotMmrSiw8HQ3VA*oM@*5r#ozJpJiwlwWYkqXgoy04!xF | Result: []
+Test 80: Key: None | Values: [None, 12345] | Result: []
+Test 81: Key: 'private_key' | Values: [None, 12345] | Result: []
+Test 82: Key: None | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 83: Key: 'secret_key' | Values: [] | Result: []
+Test 84: Key: 'username' | Values: ['OI&AYsii1c58HGQYXqi&zXvaeWhfLF1vX9JwMgfw5bp8iy9lCNOaygd*6GUm'] | Result: []
+Test 85: Key: 'secret_key' | Values: ['-----begin certificate-----'] | Result: []
+Test 86: Key: 'username' | Values: ['ONE7oW!q&zhCnj*c7OAir!zfZxoUcCo9%76k*Hg7xSDxqd4p*^ztphwJXbNhkAzgwKUtz&3psS*9zY | Result: []
+Test 87: Key: 12345 | Values: [None, 12345] | Result: []
+Test 88: Key: 'private_key' | Values: ['jsDg^RO%seLsEvc7DFheElzx#oUn0FnnbOveAWgr*RyNNNFRp80R#b$2^lPU*Eh53%utD%IsNzm@N$ | Result: []
+Test 89: Key: 'tls.crt' | Values: ['PmEaKS2hqWkWkr%VZ2xOM&9N8cyLoQ d9n&I@0M5q@uhEH4QX9PT0x7!PczI&1yYbE^ @rGEoT'] | Result: []
+Test 90: Key: 'secret_key' | Values: ['XS0AJRQGlA0qYp&^IdWTfVcD2W*$sWvbFK8kOJBXgSE%5SPHaWnq1FZprdpf nfyVY51kih G$mFsM | Result: []
+Test 91: Key: 'tls.crt' | Values: ['-----begin certificate-----'] | Result: []
+Test 92: Key: 12345 | Values: [] | Result: []
+Test 93: Key: 'secret_key' | Values: ['-----begin certificate-----'] | Result: []
+Test 94: Key: 'tls.crt' | Values: [None, 12345] | Result: []
+Test 95: Key: None | Values: ['-----BEGIN CERTIFICATE-----'] | Result: []
+Test 96: Key: 'private_key' | Values: ['R6%KAwiL3h6G*980o4WqScW4Pm#e%AzwvATN*WVV13B9xwoY27iOacE'] | Result: []
+Test 97: Key: 'private_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Test 98: Key: 12345 | Values: [] | Result: []
+Test 99: Key: 'secret_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+Test 100: Key: 'secret_key' | Values: ['-----BEGIN CERTIFICATE-----'] | Result: ['-----BEGIN CERTIFICATE-----']
+
+========== Function 9: getItemFromSecret() ==========
+
+Manual tests:
+Input: {'user': (['student'], [], [])} | Position: 0 | Result: {0: ('user', 'student')}
+Input: {'password': ([], ['abc123'], [])} | Position: 1 | Result: {0: ('password', 'abc123')}
+Input: {'key': ([], [], ['certificate'])} | Position: 2 | Result: {0: ('key', 'certificate')}
+Input: {} | Position: 0 | Result: {}
+Input: {'user': ([], [], [])} | Position: 0 | Result: {}
+Input: {'user': (['abc', 'def'], [], [])} | Position: 0 | Result: {0: ('user', 'abc'), 1: ('user', 'def')}
+Input: {'user': (['abc'], [], [])} | Position: 1 | Result: {}
+Input: {'user': (['abc'], [], [])} | Position: 2 | Result: {}
+EXPECTED EXCEPTION with position 3: tuple index out of range
+Input: {'user': (['abc'], [], [])} | Position: -1 | Result: {}
+
+Randomized tests for function 9:
+Test 1: Input: {} | Position: -1 | Result: {}
+Test 2: Input: {} | Position: 2 | Result: {}
+Test 3: Input: {'user': (['bkkqgbekmfucvj3fr6q'], [], [])} | Position: -1 | Result: {}
+Test 4: Input: {'user': (['v7naqgu'], [], [])} | Position: 1 | Result: {}
+Test 5: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 6: Input: {'user': (['bgxw4vgl8qw', 'abc'], [], [])} | Position: 2 | Result: {}
+Test 7: Input: {} | Position: -1 | Result: {}
+Test 8: Input: {} | Position: 2 | Result: {}
+Test 9: Input: {} | Position: 1 | Result: {}
+Test 10: Input: {} | Position: 2 | Result: {}
+Test 11: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 12: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 13: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 14: Input: {'password': ([], ['ypkb571wzsv6y3'], [])} | Position: 2 | Result: {}
+Test 15: Input: {'key': ([], [], ['3jgw8p3t53xr9d129kz24i11qjd5'])} | Position: 0 | Result: {}
+Test 16: Input: {'user': (['zt8ybm71pme', 'abc'], [], [])} | Position: -1 | Result: {}
+Test 17: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 18: Input: {} | Position: 3 | Result: {}
+Test 19: Input: {'user': (['xfiaet', 'abc'], [], [])} | Position: 2 | Result: {}
+Test 20: Input: {'key': ([], [], ['8vj61ty'])} | Position: 0 | Result: {}
+Test 21: Input: {'password': ([], ['v'], [])} | Position: 1 | Result: {0: ('password', 'v')}
+Test 22: Input: {'user': (['u7b', 'abc'], [], [])} | Position: -1 | Result: {}
+Test 23: Input: {'user': ([], [], [])} | Position: 2 | Result: {}
+Test 24: Input: {'user': (['zz70nfsvn20py43vv1hbycts', 'abc'], [], [])} | Position: -1 | Result: {}
+Test 25: Input: {} | Position: -1 | Result: {}
+Test 26: Input: {'password': ([], ['pnx4yk1w031mpyynq'], [])} | Position: 1 | Result: {0: ('password', 'pnx4yk1w031mpyynq')}
+Test 27: Input: {'user': (['dtwqs3bu5xbm96'], [], [])} | Position: 2 | Result: {}
+Test 28: Input: {'password': ([], ['2vbqkuw37j9g'], [])} | Position: 0 | Result: {}
+Test 29: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 30: Input: {'password': ([], ['wuctwye'], [])} | Position: 0 | Result: {}
+Test 31: Input: {'user': ([], [], [])} | Position: 0 | Result: {}
+Test 32: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 33: Input: {} | Position: 0 | Result: {}
+Test 34: Input: {'password': ([], ['c'], [])} | Position: -1 | Result: {}
+Test 35: Input: {} | Position: 2 | Result: {}
+Test 36: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 37: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 38: Input: {'user': (['kzof1tk4g5awtaqb'], [], [])} | Position: 1 | Result: {}
+Test 39: Input: {'key': ([], [], ['8qmqhzw22dpt'])} | Position: 0 | Result: {}
+Test 40: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 41: Input: {'key': ([], [], ['g'])} | Position: -1 | Result: {0: ('key', 'g')}
+Test 42: Input: {'password': ([], ['d2gni'], [])} | Position: 0 | Result: {}
+Test 43: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 44: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 45: Input: {'key': ([], [], ['rdedodu68459696em7r3qcqaooxj9'])} | Position: 0 | Result: {}
+Test 46: Input: {'key': ([], [], ['ri54pugq9'])} | Position: 1 | Result: {}
+Test 47: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 48: Input: {'user': (['6b09xx0bj05mxcpxcx1w', 'abc'], [], [])} | Position: 1 | Result: {}
+Test 49: Input: {'key': ([], [], ['ixrr'])} | Position: -1 | Result: {0: ('key', 'ixrr')}
+Test 50: Input: {'user': ([], [], [])} | Position: -1 | Result: {}
+Test 51: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 52: Input: {'password': ([], ['lsy7rw7'], [])} | Position: 2 | Result: {}
+Test 53: Input: {} | Position: 1 | Result: {}
+Test 54: Input: {} | Position: 3 | Result: {}
+Test 55: Input: {'password': ([], ['9ia2w90j9pz4'], [])} | Position: 2 | Result: {}
+Test 56: Input: {} | Position: 2 | Result: {}
+Test 57: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 58: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 59: Input: {} | Position: 1 | Result: {}
+Test 60: Input: {} | Position: 1 | Result: {}
+Test 61: Input: {'user': (['ubo3v', 'abc'], [], [])} | Position: 2 | Result: {}
+Test 62: Input: {'user': (['0bzipl3xt8s7i5lgo'], [], [])} | Position: -1 | Result: {}
+Test 63: Input: {'key': ([], [], [''])} | Position: -1 | Result: {0: ('key', '')}
+Test 64: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 65: Input: {'password': ([], ['6'], [])} | Position: 0 | Result: {}
+Test 66: Input: {'key': ([], [], ['c9t6p07hzq8oej'])} | Position: 0 | Result: {}
+Test 67: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 68: Input: {'key': ([], [], ['u1wtxj'])} | Position: 2 | Result: {0: ('key', 'u1wtxj')}
+Test 69: Input: {'user': (['dv107m4sq86xjxx3dpx'], [], [])} | Position: 2 | Result: {}
+Test 70: Input: {'user': ([], [], [])} | Position: -1 | Result: {}
+Test 71: Input: {'user': ([], [], [])} | Position: 0 | Result: {}
+Test 72: Input: {} | Position: 2 | Result: {}
+Test 73: Input: {} | Position: 3 | Result: {}
+Test 74: Input: {} | Position: 3 | Result: {}
+Test 75: Input: {'user': ([], [], [])} | Position: 2 | Result: {}
+Test 76: Input: {'key': ([], [], ['wsztpvadzueh4jgw9krbe6eyox6'])} | Position: 2 | Result: {0: ('key', 'wsztpvadzueh4jgw9krbe6eyox6')}
+Test 77: Input: {'password': ([], ['pwm8y64trqi6byhpyv8d2cz3'], [])} | Position: 2 | Result: {}
+Test 78: Input: {} | Position: 3 | Result: {}
+Test 79: Input: {'key': ([], [], ['mq0mlolnta81'])} | Position: -1 | Result: {0: ('key', 'mq0mlolnta81')}
+Test 80: Input: {'password': ([], ['sxl9ribgmoj4iqs'], [])} | Position: -1 | Result: {}
+Test 81: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 82: Input: {} | Position: 0 | Result: {}
+Test 83: Input: {'user': (['oetp5xmufu7xi7fcyq', 'abc'], [], [])} | Position: 0 | Result: {0: ('user', 'oetp5xmufu7xi7fcyq'), 1: ('user', 'abc')}
+Test 84: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 85: Input: {} | Position: 2 | Result: {}
+Test 86: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 87: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 88: Input: {'user': (['ub24gc9al4kfw21kmn17plu4xo'], [], [])} | Position: 1 | Result: {}
+Test 89: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 90: Input: {'key': ([], [], ['h2ziulgi0juggns8gm4cdngzjhd'])} | Position: -1 | Result: {0: ('key', 'h2ziulgi0juggns8gm4cdngzjhd')}
+Test 91: Input: {'password': ([], ['soez'], [])} | Position: 1 | Result: {0: ('password', 'soez')}
+Test 92: Input: {'password': ([], ['qw8'], [])} | Position: -1 | Result: {}
+Test 93: Input: {'user': (['c8awrikhkog95n8injzwvt7'], [], [])} | Position: 1 | Result: {}
+Test 94: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 95: Input: {'password': ([], ['nsb02lnnw139mxfgbl0m3'], [])} | Position: 0 | Result: {}
+Test 96: Input: {} | Position: 0 | Result: {}
+Test 97: EXPECTED EXCEPTION with position 3: tuple index out of range
+Test 98: Input: {'user': ([], [], [])} | Position: 0 | Result: {}
+Test 99: Input: {'user': ([], [], [])} | Position: 1 | Result: {}
+Test 100: Input: {'password': ([], ['1mcy249fb4td'], [])} | Position: 1 | Result: {0: ('password', '1mcy249fb4td')}
+
+========== Function 10: getYAMLFiles() ==========
+
+Manual tests:
+Input: 'TEST_ARTIFACTS' | Files found: 76
+Input: '.' | Files found: 78
+Input: 'missingFolder' | Files found: 0
+Input: '' | Files found: 0
+Input: 'scanner.py' | Files found: 0
+Input: 'TEST_ARTIFACTS/missingFolder' | Files found: 0
+Input: 'TEST_ARTIFACTS/helm.values.yaml' | Files found: 0
+Input: './TEST_ARTIFACTS' | Files found: 76
+Input: '../' | Files found: 78
+EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+
+Randomized tests for function 10:
+Test 1: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 2: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 3: Input: 'missingFolder' | Files found: 0
+Test 4: Input: 'missingFolder' | Files found: 0
+Test 5: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 6: Input: 'scanner.py' | Files found: 0
+Test 7: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 8: Input: 'missingFolder' | Files found: 0
+Test 9: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 10: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 11: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 12: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 13: Input: '.' | Files found: 78
+Test 14: Input: '.' | Files found: 78
+Test 15: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 16: Input: '.' | Files found: 78
+Test 17: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 18: Input: 'missingFolder' | Files found: 0
+Test 19: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 20: Input: '' | Files found: 0
+Test 21: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 22: Input: 'missingFolder' | Files found: 0
+Test 23: Input: '/oeeuncqwe2-s1' | Files found: 0
+Test 24: Input: '.' | Files found: 78
+Test 25: Input: '.' | Files found: 78
+Test 26: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 27: Input: '/8hmi7bi' | Files found: 0
+Test 28: Input: '.' | Files found: 78
+Test 29: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 30: Input: '.' | Files found: 78
+Test 31: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 32: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 33: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 34: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 35: Input: 'missingFolder' | Files found: 0
+Test 36: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 37: Input: '' | Files found: 0
+Test 38: Input: '7_x/31p7q9w8/q' | Files found: 0
+Test 39: Input: '.' | Files found: 78
+Test 40: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 41: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 42: Input: 'scanner.py' | Files found: 0
+Test 43: Input: '.' | Files found: 78
+Test 44: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 45: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 46: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 47: Input: '.' | Files found: 78
+Test 48: Input: 'missingFolder' | Files found: 0
+Test 49: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 50: Input: '0rkhyc' | Files found: 0
+Test 51: Input: '.' | Files found: 78
+Test 52: Input: 'scanner.py' | Files found: 0
+Test 53: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 54: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 55: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 56: Input: 'scanner.py' | Files found: 0
+Test 57: Input: '.lv' | Files found: 0
+Test 58: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 59: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 60: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 61: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 62: Input: '.' | Files found: 78
+Test 63: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 64: Input: 'pd04xm9c7xn15_1-0rfuz/stnai-s' | Files found: 0
+Test 65: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 66: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 67: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 68: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 69: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 70: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 71: Input: 'missingFolder' | Files found: 0
+Test 72: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 73: Input: 'missingFolder' | Files found: 0
+Test 74: Input: 'scanner.py' | Files found: 0
+Test 75: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 76: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 77: Input: '.' | Files found: 78
+Test 78: Input: '.' | Files found: 78
+Test 79: Input: 'scanner.py' | Files found: 0
+Test 80: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 81: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 82: Input: 'efau2yh4/9_e95/1onl.dw42.u/' | Files found: 0
+Test 83: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 84: Input: 'scanner.py' | Files found: 0
+Test 85: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 86: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 87: Input: '09tfax' | Files found: 0
+Test 88: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 89: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 90: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 91: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 92: Input: 't5y6vhasid' | Files found: 0
+Test 93: Input: 'TEST_ARTIFACTS' | Files found: 76
+Test 94: Input: '.2n0_acc' | Files found: 0
+Test 95: Input: '.' | Files found: 78
+Test 96: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 97: EXPECTED EXCEPTION with input None: expected str, bytes or os.PathLike object, not NoneType
+Test 98: Input: './TEST_ARTIFACTS' | Files found: 76
+Test 99: Input: 'missingFolder' | Files found: 0
+Test 100: Input: 'TEST_ARTIFACTS' | Files found: 76
+
+========== Fuzzing Summary ==========
+Methods tested: 10
+Expected exceptions: 41
+Unexpected failures: 0
+Fuzzing completed without unexpected failures
