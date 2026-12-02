@@ -1,3 +1,11 @@
+# COMP 5710 - Software Quality Assurance
+## Fall 2026 Semester Project
+
+**Team Name:** B1
+
+**Team Member:** Brian Carter
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) 
 
 [![forthebadge made-with-python](http://ForTheBadge.com/images/badges/made-with-python.svg)](https://www.python.org/)
