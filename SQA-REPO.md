@@ -115,3 +115,9 @@ One thing I found interesting about fuzz testing was that even though my tests p
 Working w/ forensic logging helped me better understand how much information can be gathered about a program's execution without changing its functionality, especially when looking at the order of function calls and how different methods interact with each other.
 
 I learned how fuzz testing, forensic logging, and continuous integration can work together to identify unusual behavior and also record what happened and make the testing process easily repeatable.
+
+
+
+
+### Gen ai syllabus disclosure statement
+Brian Carter would like to acknowledge the use of ChatGPT, a language model developed by OpenAI, in the preparation of this assignment. ChatGPT was used to help understand the original Python methods and determine their siutability for fuzz testing, brainstorm various fuzz testing input sets, assist with debugging fuzz.py and its syntax, and understand how to implement proper forensic logging in scanner.py. ChatGPT was also used to troubelshoot my actions workflow, interpret the mass testing results and exceptions. It was also used to troubleshoot an issue with githubs security scanning flagging a potential api key on provided source files.
